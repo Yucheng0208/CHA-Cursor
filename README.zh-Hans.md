@@ -92,7 +92,7 @@ ZIP 版（`CHA-Cursor-macOS-universal.zip`）也一样：解压后把 `CHA Curso
 
 **更新：** 关闭 CHA Cursor，用新的 `CHA-Cursor.exe` 替换旧的即可，主题都会保留。
 
-<p align="center"><img src="windows/docs/images/zh-Hans/main.png" width="880" alt="CHA Cursor 的 Windows 版"></p>
+<p align="center"><img src="windows/docs/images/tw/main.png" width="880" alt="CHA Cursor 的 Windows 版"></p>
 
 > [!IMPORTANT]
 > Windows 11 打开“**智能应用控制**”时，会直接阻止没有签名的程序，也不会出现“仍要运行”。这时可以自己从源代码构建（见[从源代码构建](#从源代码构建)），或在没有打开这个功能的电脑上使用。
@@ -115,7 +115,7 @@ ZIP 版（`CHA-Cursor-macOS-universal.zip`）也一样：解压后把 `CHA Curso
 - Windows 版的其他 13 种指针（帮助选择、精确选择、不可用、各种调整大小的箭头、后台运行等）在“**更多指针**”里。“后台运行”在你另外设置之前，会沿用“等待状态”的光标。
 - 只有填入光标的模式会被应用，其他保持原样。
 
-<p align="center"><img src="windows/docs/images/zh-Hans/more-pointers.png" width="680" alt="Windows 版的更多指针"></p>
+<p align="center"><img src="windows/docs/images/tw/more-pointers.png" width="680" alt="Windows 版的更多指针"></p>
 
 ### 3. 导入光标
 
@@ -126,7 +126,7 @@ ZIP 版（`CHA-Cursor-macOS-universal.zip`）也一样：解压后把 `CHA Curso
 - **多张图片或一个文件夹**：会先打开“**时间轴**”。建议先把文件名按顺序编号（`1.png`、`2.png`…`10.png`），排序方式和 访达、文件资源管理器相同，`10` 会排在 `9` 后面。在时间轴上可以拖动排序、用 ◀ ▶ 微调、用 ✕ 移除，也能“**按文件名排序**”、“**反转顺序**”、设置“**每帧时间**”，最后点击“**创建动画**”。
 - “**清除**”会移除这个模式的光标。
 
-<p align="center"><img src="windows/docs/images/zh-Hans/timeline.png" width="680" alt="时间轴"></p>
+<p align="center"><img src="windows/docs/images/tw/timeline.png" width="680" alt="时间轴"></p>
 
 ### 4. 大小与绘制风格
 
@@ -235,7 +235,7 @@ ZIP 版（`CHA-Cursor-macOS-universal.zip`）也一样：解压后把 `CHA Curso
 
 **文档截图：** Mac 版的截图是在各语言下手动拍的；Windows 版在 `windows` 文件夹运行 `dotnet run --project src/ChaCursor -- --screenshots docs/images`。它会在临时文件夹创建示例主题，把每个画面用五种语言截图存到 `windows/docs/images/<语言>/`，然后自动退出，不会更改你的光标。运行时（大约一分钟）请不要动鼠标。
 
-更多说明：[macOS 说明](macos/README.zh-Hans.md) · [Windows 说明](windows/README.zh-Hans.md) · [Windows 操作手册（繁体中文）](windows/docs/user-guide.tw.md) · [Windows 工程说明（繁体中文）](windows/docs/engineering.tw.md)
+更多说明：[Windows 操作手册（繁体中文）](windows/docs/user-guide.tw.md) · [Windows 工程说明（繁体中文）](windows/docs/engineering.tw.md)
 
 ```text
 CHA-Cursor/

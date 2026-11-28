@@ -235,7 +235,7 @@ The folder names come from the earlier editions and are kept so existing themes 
 
 **Documentation screenshots:** on a Mac they are taken by hand in each language; on Windows run `dotnet run --project src/ChaCursor -- --screenshots docs/images` in the `windows` folder. It fills a demo theme in a temporary folder, captures every screen in all five languages into `windows/docs/images/<language>/`, and exits without changing your pointers. Leave the mouse alone while it runs (about a minute).
 
-More detail: [macOS README](macos/README.md) · [Windows README](windows/README.md) · [Windows user guide](windows/docs/user-guide.md) · [Windows engineering guide](windows/docs/engineering.md)
+More detail: [Windows user guide](windows/docs/user-guide.md) · [Windows engineering guide](windows/docs/engineering.md)
 
 ```text
 CHA-Cursor/

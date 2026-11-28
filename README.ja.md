@@ -235,7 +235,7 @@ ZIP 版（`CHA-Cursor-macOS-universal.zip`）も同じです。展開した `CHA
 
 **ドキュメント用スクリーンショット：** Mac 版は各言語で手動で撮影しています。Windows 版は `windows` フォルダーで `dotnet run --project src/ChaCursor -- --screenshots docs/images` を実行します。一時フォルダーにデモ用のテーマを作り、すべての画面を 5 言語で `windows/docs/images/<言語>/` に保存して自動で終了します。ポインターは変更しません。実行中（約 1 分）はマウスを動かさないでください。
 
-詳しくは：[macOS の説明](macos/README.ja.md) · [Windows の説明](windows/README.ja.md) · [Windows 操作ガイド](windows/docs/user-guide.ja.md) · [Windows 技術ガイド](windows/docs/engineering.ja.md)
+詳しくは：[Windows 操作ガイド](windows/docs/user-guide.ja.md) · [Windows 技術ガイド](windows/docs/engineering.ja.md)
 
 ```text
 CHA-Cursor/

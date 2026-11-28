@@ -235,7 +235,7 @@ ZIP 版（`CHA-Cursor-macOS-universal.zip`）也一樣：解壓縮後把 `CHA Cu
 
 **文件截圖：** Mac 版的截圖是在各語言下手動拍的；Windows 版在 `windows` 資料夾執行 `dotnet run --project src/ChaCursor -- --screenshots docs/images`。它會在暫存資料夾建立示範主題，把每個畫面用五種語言截圖存到 `windows/docs/images/<語言>/`，然後自動結束，不會更改你的游標。執行時（大約一分鐘）請不要動滑鼠。
 
-更多說明：[macOS 說明](macos/README.tw.md) · [Windows 說明](windows/README.tw.md) · [Windows 操作手冊](windows/docs/user-guide.tw.md) · [Windows 工程說明](windows/docs/engineering.tw.md)
+更多說明：[Windows 操作手冊](windows/docs/user-guide.tw.md) · [Windows 工程說明](windows/docs/engineering.tw.md)
 
 ```text
 CHA-Cursor/

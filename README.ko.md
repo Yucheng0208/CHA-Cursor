@@ -235,7 +235,7 @@ ZIP 버전(`CHA-Cursor-macOS-universal.zip`)도 같습니다. 압축을 풀어 `
 
 **문서용 스크린샷:** Mac 버전은 언어마다 직접 찍었습니다. Windows 버전은 `windows` 폴더에서 `dotnet run --project src/ChaCursor -- --screenshots docs/images`를 실행합니다. 임시 폴더에 데모 테마를 만들고, 모든 화면을 5개 언어로 `windows/docs/images/<언어>/`에 저장한 뒤 자동으로 종료하며, 포인터는 바꾸지 않습니다. 실행되는 동안(약 1분) 마우스를 움직이지 마세요.
 
-자세한 내용: [macOS 안내](macos/README.ko.md) · [Windows 안내](windows/README.ko.md) · [Windows 사용 안내서](windows/docs/user-guide.ko.md) · [Windows 기술 안내서](windows/docs/engineering.ko.md)
+자세한 내용: [Windows 사용 안내서](windows/docs/user-guide.ko.md) · [Windows 기술 안내서](windows/docs/engineering.ko.md)
 
 ```text
 CHA-Cursor/
