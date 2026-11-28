@@ -2,7 +2,9 @@
 
 <img src="docs/images/icon.png" width="112" alt="AniOnMac アイコン">
 
-# AniOnMac
+# CHA Cursor
+
+Chest Hair Apartment Cursor（[AniOnMac](https://github.com/lx3211/AniOnMac) がベース）
 
 **Mac のためのアニメーションカーソル工房**
 
@@ -10,7 +12,7 @@
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](#compatibility)
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
-[![Release](https://img.shields.io/github/v/release/lx3211/AniOnMac?color=8B5A2B)](https://github.com/lx3211/AniOnMac/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
 [English](README.md) · [繁體中文（臺灣）](README.tw.md) · **日本語** · [한국어](README.ko.md)
 
@@ -37,27 +39,27 @@
 
 ## インストール
 
-1. [**Releases**](https://github.com/lx3211/AniOnMac/releases/latest) から **`AniOnMac-macOS-universal.dmg`** をダウンロードします。
-2. DMG をダブルクリックし、開いたウインドウで **AniOnMac** を **アプリケーション** フォルダにドラッグします。
-3. ディスクイメージを取り出します。Finder のサイドバーで **AniOnMac** の横の取り出しボタンをクリックします（ゴミ箱にドラッグしても構いません）。
-4. **アプリケーション** フォルダまたは Launchpad から **AniOnMac** を開きます。
+1. [**Releases**](https://github.com/Yucheng0208/CHA-Cursor/releases/latest) から **`CHA-Cursor-macOS-universal.dmg`** をダウンロードします。
+2. DMG をダブルクリックし、開いたウインドウで **CHA Cursor** を **アプリケーション** フォルダにドラッグします。
+3. ディスクイメージを取り出します。Finder のサイドバーで **CHA Cursor** の横の取り出しボタンをクリックします（ゴミ箱にドラッグしても構いません）。
+4. **アプリケーション** フォルダまたは Launchpad から **CHA Cursor** を開きます。
 
 ### 初回起動を許可する
 
-AniOnMac は Apple の公証を受けていないため、初回は macOS にブロックされます。
+CHA Cursor は Apple の公証を受けていないため、初回は macOS にブロックされます。
 
-1. 「Apple は AniOnMac を検証できませんでした」と表示されたら、**完了** をクリックします（ゴミ箱には入れないでください）。
+1. 「Apple は CHA Cursor を検証できませんでした」と表示されたら、**完了** をクリックします（ゴミ箱には入れないでください）。
 2. **システム設定 → プライバシーとセキュリティ** を開き、**セキュリティ** までスクロールします。
-3. 「Mac を保護するために AniOnMac がブロックされました」の横の **このまま開く** をクリックします。
+3. 「Mac を保護するために CHA Cursor がブロックされました」の横の **このまま開く** をクリックします。
 4. パスワードまたは Touch ID で確認し、続いて表示されるダイアログで **このまま開く** をクリックします。
 
 次回からは普通に開けます。Apple の説明：[開発元が不明な Mac アプリを開く](https://support.apple.com/ja-jp/102445)
 
 > [!TIP]
 > 「**壊れているため開けません**」と表示される場合は、ダウンロードしたファイルが隔離されたままです。ターミナルで次を実行してから、もう一度開いてください。
-> `xattr -dr com.apple.quarantine /Applications/AniOnMac.app`
+> `xattr -dr com.apple.quarantine "/Applications/CHA Cursor.app"`
 
-アップデートするときは、AniOnMac を終了し、**アプリケーション** 内の旧版を新しい版で置き換えます。テーマはそのまま残ります。ZIP 版（`AniOnMac-macOS-universal.zip`）もあります。展開した `AniOnMac.app` を **アプリケーション** に移動し、あとは同じ手順です。
+アップデートするときは、CHA Cursor を終了し、**アプリケーション** 内の旧版を新しい版で置き換えます。テーマはそのまま残ります。ZIP 版（`CHA-Cursor-macOS-universal.zip`）もあります。展開した `CHA Cursor.app` を **アプリケーション** に移動し、あとは同じ手順です。
 
 ## はじめかた
 
@@ -123,7 +125,7 @@ AniOnMac は Apple の公証を受けていないため、初回は macOS にブ
 
 ```sh
 xcode-select --install          # Command Line Tools が未インストールの場合
-sh development/build.sh         # AniOnMac.app をビルド（arm64 + x86_64）
+sh development/build.sh         # CHA Cursor.app をビルド（arm64 + x86_64）
 sh development/test.sh          # 変換・カーソル・App 状態のテスト
 sh development/package.sh       # リリース用 ZIP を作成
 ```
@@ -158,7 +160,7 @@ sh development/package.sh       # リリース用 ZIP を作成
 ## プロジェクト構成
 
 ```text
-AniOnMac/
+CHA-Cursor/
 ├── README.md / README.tw.md / README.ja.md / README.ko.md
 ├── docs/images/               # README で使う画像
 └── development/
@@ -178,10 +180,16 @@ AniOnMac/
 
 言語を追加するには、`languageName` を含む `development/resources/<言語コード>.json` を置くだけで、App が自動的に一覧に表示します。
 
+## 不具合の報告
+
+不具合やご要望は [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues) でお知らせください。macOS のバージョン、Mac の種類（Apple シリコンまたは Intel）、操作の手順、できればスクリーンショットやカーソルファイルを添えていただけると原因を早く見つけられます。メニューバーの **ヘルプ → 不具合の報告** や **情報** ウインドウからも開けます。
+
 ---
 
 <div align="center">
 
 作者 **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
+
+**布丁老師YC** がメンテナンスを続けています · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

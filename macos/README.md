@@ -2,7 +2,9 @@
 
 <img src="docs/images/icon.png" width="112" alt="AniOnMac icon">
 
-# AniOnMac
+# CHA Cursor
+
+Chest Hair Apartment Cursor, built on [AniOnMac](https://github.com/lx3211/AniOnMac)
 
 **The animated cursor studio for your Mac**
 
@@ -10,7 +12,7 @@ Import `.ani`, PNG or GIF, remove backgrounds in one click, tune size and hotspo
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](#compatibility)
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
-[![Release](https://img.shields.io/github/v/release/lx3211/AniOnMac?color=8B5A2B)](https://github.com/lx3211/AniOnMac/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
 **English** · [繁體中文（臺灣）](README.tw.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -37,27 +39,27 @@ Import `.ani`, PNG or GIF, remove backgrounds in one click, tune size and hotspo
 
 ## Installation
 
-1. Download **`AniOnMac-macOS-universal.dmg`** from [**Releases**](https://github.com/lx3211/AniOnMac/releases/latest).
-2. Double-click the DMG. In the window that opens, drag **AniOnMac** onto the **Applications** folder.
-3. Eject the disk image: click the eject button next to **AniOnMac** in the Finder sidebar (or drag it to the Trash).
-4. Open **AniOnMac** from **Applications** or Launchpad.
+1. Download **`CHA-Cursor-macOS-universal.dmg`** from [**Releases**](https://github.com/Yucheng0208/CHA-Cursor/releases/latest).
+2. Double-click the DMG. In the window that opens, drag **CHA Cursor** onto the **Applications** folder.
+3. Eject the disk image: click the eject button next to **CHA Cursor** in the Finder sidebar (or drag it to the Trash).
+4. Open **CHA Cursor** from **Applications** or Launchpad.
 
 ### Allowing the first launch
 
-AniOnMac is not notarized by Apple, so macOS blocks it the first time:
+CHA Cursor is not notarized by Apple, so macOS blocks it the first time:
 
-1. A message says Apple could not verify AniOnMac. Click **Done** (do not move it to the Trash).
+1. A message says Apple could not verify CHA Cursor. Click **Done** (do not move it to the Trash).
 2. Open **System Settings → Privacy & Security** and scroll down to **Security**.
-3. Next to "AniOnMac was blocked to protect your Mac", click **Open Anyway**.
+3. Next to "CHA Cursor was blocked to protect your Mac", click **Open Anyway**.
 4. Confirm with your password or Touch ID, then click **Open Anyway** in the dialog that follows.
 
-From then on AniOnMac opens normally. Apple's own guide: [Open a Mac app from an unknown developer](https://support.apple.com/en-us/102445).
+From then on CHA Cursor opens normally. Apple's own guide: [Open a Mac app from an unknown developer](https://support.apple.com/en-us/102445).
 
 > [!TIP]
 > If macOS says the app **is damaged and can't be opened**, the download is still quarantined. Run this in Terminal, then open the app again:
-> `xattr -dr com.apple.quarantine /Applications/AniOnMac.app`
+> `xattr -dr com.apple.quarantine "/Applications/CHA Cursor.app"`
 
-To update, quit AniOnMac and replace it in **Applications** with the new version; your themes are kept. A ZIP (`AniOnMac-macOS-universal.zip`) is also provided: unzip it and move `AniOnMac.app` to **Applications**, then follow the same steps.
+To update, quit CHA Cursor and replace it in **Applications** with the new version; your themes are kept. A ZIP (`CHA-Cursor-macOS-universal.zip`) is also provided: unzip it and move `CHA Cursor.app` to **Applications**, then follow the same steps.
 
 ## Quick start
 
@@ -123,7 +125,7 @@ Only the modes you fill in are applied; the others stay as they are. **Restore m
 
 ```sh
 xcode-select --install          # Command Line Tools, if not installed yet
-sh development/build.sh         # builds AniOnMac.app (arm64 + x86_64)
+sh development/build.sh         # builds CHA Cursor.app (arm64 + x86_64)
 sh development/test.sh          # converter, cursor and app-state tests
 sh development/package.sh       # zips the app for a release
 ```
@@ -158,7 +160,7 @@ Everything lives in `~/Library/Application Support/AniOnMac/`:
 ## Project layout
 
 ```text
-AniOnMac/
+CHA-Cursor/
 ├── README.md / README.tw.md / README.ja.md / README.ko.md
 ├── docs/images/               # Pictures used by the READMEs
 └── development/
@@ -178,10 +180,16 @@ AniOnMac/
 
 Adding a language is just another `development/resources/<code>.json` with a `languageName` entry — the app picks it up automatically.
 
+## Reporting a problem
+
+Found a bug or have an idea? Open an issue on [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues). It helps to include your macOS version, your Mac (Apple Silicon or Intel), what you did, and a screenshot or the cursor file if you can. You can also get there from **Help → Report a problem** or the **About** window.
+
 ---
 
 <div align="center">
 
 Made by **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
+
+Maintained by **布丁老師YC** · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

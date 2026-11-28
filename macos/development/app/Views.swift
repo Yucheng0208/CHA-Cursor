@@ -129,6 +129,7 @@ struct ContentView: View {
     @State var targeted = false
     @State var showHotspot = true
     @State var confirmDelete = false
+    @State var showSplash = true
     var body: some View {
         HStack(spacing: 0) {
             sidebar
@@ -162,6 +163,7 @@ struct ContentView: View {
             } message: { Text(studio.t("deleteMessage")) }
             // Don't start with the caret in the theme name: keystrokes typed
             // while the app launches would silently rename the theme.
+            .overlay { if showSplash { LaunchSplash(ready: studio.ready) { showSplash = false } } }
             .onAppear { DispatchQueue.main.async { NSApp.windows.forEach { $0.makeFirstResponder(nil) } } }
             .onChange(of: studio.ready) { if studio.ready { DispatchQueue.main.async { NSApp.windows.forEach { $0.makeFirstResponder(nil) } } } }
             .onChange(of: studio.role) { path = ""; studio.wandActive = false }
@@ -174,7 +176,7 @@ struct ContentView: View {
                 Image(nsImage: brandLogo)
                     .resizable().interpolation(.high).scaledToFit().frame(width: 34, height: 26).accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 1) {
-                    Text("AniOnMac").font(.title3.bold())
+                    Text(appName).font(.title3.bold())
                     Text("v" + studio.appVersion).font(.caption2).foregroundStyle(.secondary).monospacedDigit()
                 }
             }.padding(.top, 14).padding(.bottom, 18)
@@ -209,7 +211,7 @@ struct ContentView: View {
                 HStack(spacing: 6) {
                     Button(studio.t("aboutShort")) { showAbout(studio) }.buttonStyle(.link)
                     Text("·").foregroundStyle(.secondary)
-                    Link(destination: projectURL) { Text("GitHub") }.help(studio.t("authorLine") + " · " + projectURL.absoluteString)
+                    Link(destination: projectURL) { Text("GitHub") }.help(studio.t("projectPage") + " · " + projectURL.absoluteString)
                     Text("·").foregroundStyle(.secondary)
                     Button { studio.checkForUpdates() } label: {
                         Label(studio.t("checkUpdates"), systemImage: "arrow.triangle.2.circlepath")
@@ -487,25 +489,108 @@ struct ContentView: View {
     let body = NSMutableParagraphStyle(); body.alignment = .center; body.paragraphSpacing = 6
     let text = NSMutableAttributedString()
     let plain: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor, .paragraphStyle: body]
+    text.append(NSAttributedString(string: "Chest Hair Apartment Cursor\n", attributes: plain.merging([.font: NSFont.boldSystemFont(ofSize: 11)]) { $1 }))
     text.append(NSAttributedString(string: studio.t("aboutDescription") + "\n", attributes: plain))
+    func link(_ url: URL) -> NSAttributedString { NSAttributedString(string: url.absoluteString, attributes: plain.merging([.link: url]) { $1 }) }
+    // Where it comes from: the original AniOnMac, then this renamed edition.
+    text.append(NSAttributedString(string: "\n" + studio.t("aboutOrigin") + "\n", attributes: plain))
     text.append(NSAttributedString(string: studio.t("authorLine") + "\n", attributes: plain))
-    text.append(NSAttributedString(string: projectURL.absoluteString, attributes: plain.merging([.link: projectURL]) { $1 }))
-    NSApp.orderFrontStandardAboutPanel(options: [.credits: text])
+    text.append(link(originalURL))
+    text.append(NSAttributedString(string: "\n\n" + studio.t("maintainerLine") + "\n", attributes: plain))
+    text.append(link(maintainerURL))
+    text.append(NSAttributedString(string: "\n", attributes: plain))
+    text.append(link(projectURL))
+    // Problem reports go to the issue tracker.
+    text.append(NSAttributedString(string: "\n\n" + studio.t("reportIssue") + "\n", attributes: plain.merging([.font: NSFont.boldSystemFont(ofSize: 11)]) { $1 }))
+    text.append(NSAttributedString(string: studio.t("reportIssueHint") + "\n", attributes: plain))
+    text.append(link(issuesURL))
+    NSApp.orderFrontStandardAboutPanel(options: [.credits: text, .applicationIcon: brandLogo])
     NSApp.activate(ignoringOtherApps: true)
 }
 
 @main struct CursorApp: App {
     @StateObject var studio = Studio()
     var body: some Scene {
-        Window("AniOnMac", id: "main") { ContentView(studio: studio) }.defaultSize(width: 1160, height: 900)
+        Window(appName, id: "main") { ContentView(studio: studio) }.defaultSize(width: 1160, height: 900)
             .commands {
                 CommandGroup(replacing: .newItem) {}
                 CommandGroup(replacing: .appInfo) {
                     Button(studio.t("about")) { showAbout(studio) }
                     Button(studio.t("checkUpdates") + "…") { studio.checkForUpdates() }.disabled(studio.checkingUpdates)
                 }
-                CommandGroup(replacing: .help) { Link(studio.t("projectPage"), destination: projectURL) }
+                CommandGroup(replacing: .help) {
+                    Link(studio.t("projectPage"), destination: projectURL)
+                    Link(studio.t("reportIssue") + "…", destination: issuesURL)
+                }
             }
+    }
+}
+
+/// The opening animation: the Purin face pops in, wobbles like a pudding, then fades into the app.
+/// With Reduce Motion on it simply fades.
+struct LaunchSplash: View {
+    let ready: Bool
+    let finished: () -> Void
+    @Environment(\.accessibilityReduceMotion) var reduceMotion
+    @State private var scale = 0.4
+    @State private var shown = false
+    @State private var squash = false
+    @State private var visible = true
+    @State private var lettersIn = false
+    @State private var wave = false
+    var body: some View {
+        ZStack {
+            canvas
+            VStack(spacing: 18) {
+                Image(nsImage: brandLogo).resizable().interpolation(.high).scaledToFit().frame(width: 220)
+                    .scaleEffect(x: squash ? 1.12 : 1, y: squash ? 0.86 : 1, anchor: .bottom)
+                    .scaleEffect(scale)
+                // The name pops in letter by letter from left to right, then a little hop runs across it.
+                HStack(spacing: 0) {
+                    ForEach(Array(appName.enumerated()), id: \.offset) { index, letter in
+                        Text(String(letter)).font(.system(size: 26, weight: .bold, design: .rounded))
+                            .foregroundStyle(wave && letter != " " ? accent : ink)
+                            .scaleEffect(lettersIn ? 1 : 0.4, anchor: .bottom)
+                            .offset(y: lettersIn ? (wave ? -8 : 0) : 14)
+                            .opacity(lettersIn ? 1 : 0)
+                            .animation(reduceMotion ? .easeOut(duration: 0.25) : .spring(response: 0.38, dampingFraction: 0.5).delay(Double(index) * 0.06), value: lettersIn)
+                            .animation(.spring(response: 0.26, dampingFraction: 0.45).delay(Double(index) * 0.05), value: wave)
+                    }
+                }
+            }.opacity(shown ? 1 : 0)
+        }
+        .opacity(visible ? 1 : 0)
+        .allowsHitTesting(visible)
+        .accessibilityHidden(true)
+        .task {
+            func pause(_ seconds: Double) async { try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000)) }
+            if reduceMotion {
+                scale = 1
+                withAnimation(.easeOut(duration: 0.25)) { shown = true }
+                lettersIn = true
+                await pause(0.6)
+            } else {
+                withAnimation(.spring(response: 0.5, dampingFraction: 0.55)) { scale = 1; shown = true }
+                await pause(0.15)
+                lettersIn = true
+                await pause(0.35)
+                for _ in 0..<2 {
+                    withAnimation(.easeIn(duration: 0.14)) { squash = true }
+                    await pause(0.14)
+                    withAnimation(.spring(response: 0.32, dampingFraction: 0.35)) { squash = false }
+                    await pause(0.3)
+                }
+                wave = true
+                await pause(0.22)
+                wave = false
+                await pause(0.6)
+            }
+            // Stay until the library has loaded (normally long done), but never more than a few seconds.
+            for _ in 0..<40 where !ready { await pause(0.1) }
+            withAnimation(.easeOut(duration: 0.35)) { visible = false }
+            await pause(0.35)
+            finished()
+        }
     }
 }
 

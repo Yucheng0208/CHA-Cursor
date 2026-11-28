@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="Purin Pointer" width="240">
+  <img src="docs/images/logo.png" alt="CHA Cursor" width="240">
 </p>
 
-<h1 align="center">Purin Pointer</h1>
+<h1 align="center">CHA Cursor</h1>
 
 <p align="center">
   <b>Windows 动画光标工作室</b><br>
@@ -15,9 +15,9 @@
 
 ---
 
-Purin Pointer 是 AniOnMac 的 Windows 版。导入 `.ani`、`.cur`、PNG、GIF 或整个图片文件夹，一键去背景、放好定位点，就能应用为 Windows 的鼠标指针。不需要绘图技巧，也不需要管理员权限。
+CHA Cursor 是 AniOnMac 的 Windows 版。导入 `.ani`、`.cur`、PNG、GIF 或整个图片文件夹，一键去背景、放好定位点，就能应用为 Windows 的鼠标指针。不需要绘图技巧，也不需要管理员权限。
 
-![Purin Pointer 主窗口](docs/images/tw/main.png)
+![CHA Cursor 主窗口](docs/images/tw/main.png)
 
 ## 功能
 
@@ -35,10 +35,10 @@ Purin Pointer 是 AniOnMac 的 Windows 版。导入 `.ani`、`.cur`、PNG、GIF 
 
 ## 下载
 
-1. 到 [Releases](https://github.com/Yucheng0208/Purin-Pointer/releases/latest) 下载 ZIP：
-   - `PurinPointer-win-x64.zip`：大多数 Windows 电脑（Intel／AMD）
-   - `PurinPointer-win-arm64.zip`：ARM 笔记本（例如 Snapdragon）
-2. 解压后运行 `PurinPointer.exe`。免安装，也不需要另外安装 .NET。
+1. 到 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases/latest) 下载 ZIP：
+   - `CHA-Cursor-win-x64.zip`：大多数 Windows 电脑（Intel／AMD）
+   - `CHA-Cursor-win-arm64.zip`：ARM 笔记本（例如 Snapdragon）
+2. 解压后运行 `CHA-Cursor.exe`。免安装，也不需要另外安装 .NET。
 3. 如果出现“**Windows 已保护你的电脑**”，点击“**更多信息 → 仍要运行**”。
 
 > [!IMPORTANT]
@@ -68,11 +68,11 @@ Purin Pointer 是 AniOnMac 的 Windows 版。导入 `.ani`、`.cur`、PNG、GIF 
 需要 [.NET 10 SDK](https://dotnet.microsoft.com/download)。
 
 ```powershell
-dotnet run --project src/PurinPointer
+dotnet run --project src/ChaCursor
 ```
 
 ```powershell
-dotnet run --project tests/PurinPointer.Tests
+dotnet run --project tests/ChaCursor.Tests
 ```
 
 发布方式与项目结构请看[工程说明](docs/engineering.tw.md)（繁体中文）。

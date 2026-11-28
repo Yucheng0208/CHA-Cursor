@@ -75,10 +75,10 @@
   "frameIntervalHint": "用圖片組成動畫時，每一格顯示多久",
   "tooManyFrames": "一個動畫游標最多 24 張圖片",
   "languageRelaunch": "選單列語言會在重新開啟 App 後套用",
-  "about": "關於 AniOnMac",
+  "about": "關於 CHA Cursor",
   "aboutShort": "關於",
-  "authorLine": "作者：lx3211",
-  "projectPage": "AniOnMac GitHub 專案頁面",
+  "authorLine": "原版作者：lx3211",
+  "projectPage": "CHA Cursor GitHub 專案頁面",
   "aboutDescription": "Mac 專屬的動態游標工作室\n匯入 .ani、PNG、GIF，一鍵去背、調整大小與定位點，打造獨一無二的滑鼠游標",
   "backgroundHeading": "04  去背",
   "autoRemove": "自動去背",
@@ -130,5 +130,9 @@
   "style.jagged": "鋸齒邊",
   "styleHint.smooth": "平滑縮放，邊緣柔和",
   "styleHint.pixel": "用較粗的格子畫，看得到一格一格的方塊",
-  "styleHint.jagged": "內部平滑，邊緣不做半透明過渡，像舊式游標的硬邊"
+  "styleHint.jagged": "內部平滑，邊緣不做半透明過渡，像舊式游標的硬邊",
+  "maintainerLine": "由布丁老師YC持續維護中",
+  "aboutOrigin": "以 lx3211 的 AniOnMac 原版為基礎，加入新功能並改名為 CHA Cursor 的新版本",
+  "reportIssue": "問題回報",
+  "reportIssueHint": "遇到問題或有建議，歡迎到 GitHub Issues 告訴我們"
 }

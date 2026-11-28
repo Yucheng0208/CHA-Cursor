@@ -24,7 +24,15 @@ let ink = adaptive((0.26, 0.26, 0.28), (1.0, 0.95, 0.84))             // cream t
 let canvas = adaptive((0.98, 0.98, 0.97), (0.18, 0.13, 0.09))         // main background
 let surface = adaptive((1, 1, 1), (0.25, 0.18, 0.13))                 // cards, buttons
 let appearanceModes = ["system", "light", "dark"]
-let projectURL = URL(string: "https://github.com/lx3211/AniOnMac")!
+/// This edition's repository (releases, update checks and problem reports).
+let projectURL = URL(string: "https://github.com/Yucheng0208/CHA-Cursor")!
+let issuesURL = URL(string: "https://github.com/Yucheng0208/CHA-Cursor/issues")!
+/// The original AniOnMac by lx3211 that CHA Cursor is built on.
+let originalURL = URL(string: "https://github.com/lx3211/AniOnMac")!
+/// The app's name: Chest Hair Apartment Cursor, built on AniOnMac.
+let appName = "CHA Cursor"
+/// The maintainer of this edition, shown in the About window.
+let maintainerURL = URL(string: "https://github.com/Yucheng0208")!
 let projectAuthor = "lx3211"
 let roles = ["arrow", "pointing", "text", "wait"]
 let symbols = ["arrow": "cursorarrow", "pointing": "hand.point.up.left", "text": "character.cursor.ibeam", "wait": "hourglass"]
@@ -397,8 +405,17 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
     }
 
     // MARK: Updates
-    static let releasesAPI = URL(string: "https://api.github.com/repos/lx3211/AniOnMac/releases/latest")!
-    static let releasesPage = URL(string: "https://github.com/lx3211/AniOnMac/releases/latest")!
+    static let releasesPage = URL(string: "https://github.com/Yucheng0208/CHA-Cursor/releases")!
+    /// The repository ships both editions, so the Mac release is the newest one with a macOS download.
+    static func macRelease(_ releases: Any?) -> [String: Any]? {
+        (releases as? [[String: Any]])?.first { release in
+            release["draft"] as? Bool != true && release["prerelease"] as? Bool != true &&
+            ((release["assets"] as? [[String: Any]]) ?? []).contains { asset in
+                let name = ((asset["name"] as? String) ?? "").lowercased()
+                return name.hasSuffix(".dmg") || name.contains("macos")
+            }
+        }
+    }
     var appVersion: String { Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0" }
 
     /// "v0.2.0" > "0.1.1" by numeric components.
@@ -414,11 +431,11 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
 
     @Published var checkingUpdates = false
     /// Commit this build came from (written by build.sh), for "new pushes on GitHub" checks.
-    var buildCommit: String? { (Bundle.main.object(forInfoDictionaryKey: "AniOnMacCommit") as? String).flatMap { $0.isEmpty ? nil : $0 } }
-    var buildDate: Date? { (Bundle.main.object(forInfoDictionaryKey: "AniOnMacCommitDate") as? String).flatMap { ISO8601DateFormatter().date(from: $0) } }
+    var buildCommit: String? { (Bundle.main.object(forInfoDictionaryKey: "CHACursorCommit") as? String).flatMap { $0.isEmpty ? nil : $0 } }
+    var buildDate: Date? { (Bundle.main.object(forInfoDictionaryKey: "CHACursorCommitDate") as? String).flatMap { ISO8601DateFormatter().date(from: $0) } }
 
     func githubJSON(_ path: String) async throws -> (Int, Any?) {
-        var request = URLRequest(url: URL(string: "https://api.github.com/repos/lx3211/AniOnMac" + path)!, timeoutInterval: 15)
+        var request = URLRequest(url: URL(string: "https://api.github.com/repos/Yucheng0208/CHA-Cursor" + path)!, timeoutInterval: 15)
         request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
         let (data, response) = try await URLSession.shared.data(for: request)
         return ((response as? HTTPURLResponse)?.statusCode ?? 0, try? JSONSerialization.jsonObject(with: data))
@@ -433,8 +450,8 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
             defer { checkingUpdates = false }
             let alert = NSAlert()
             do {
-                let (releaseCode, release) = try await githubJSON("/releases/latest")
-                let releaseInfo = releaseCode == 200 ? release as? [String: Any] : nil
+                let (releaseCode, releases) = try await githubJSON("/releases?per_page=30")
+                let releaseInfo = releaseCode == 200 ? Self.macRelease(releases) : nil
                 let releaseTag = releaseInfo?["tag_name"] as? String
                 // When this build *is* the latest release, only pushes after that release count as new.
                 let releaseDate = (releaseTag.map { !Self.isNewer($0, than: appVersion) && !Self.isNewer(appVersion, than: $0) } ?? false)
@@ -443,10 +460,11 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
                     alert.messageText = t("updateAvailable") + " " + tag
                     alert.informativeText = t("updateCurrent") + " " + appVersion
                     alert.addButton(withTitle: t("updateDownload")); alert.addButton(withTitle: t("cancel"))
-                    if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(Self.releasesPage) }
+                    let page = (releaseInfo?["html_url"] as? String).flatMap(URL.init(string:)) ?? Self.releasesPage
+                    if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(page) }
                     return
                 }
-                let (code, commits) = try await githubJSON("/commits?per_page=1")
+                let (code, commits) = try await githubJSON("/commits?path=macos&per_page=1")
                 guard code == 200, let latest = (commits as? [[String: Any]])?.first, let sha = latest["sha"] as? String,
                       let info = latest["commit"] as? [String: Any] else { throw AppFailure(message: "GitHub HTTP \(code)") }
                 let message = ((info["message"] as? String) ?? "").split(separator: "\n").first.map(String.init) ?? ""
@@ -470,7 +488,7 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
                     if let behind, behind > 0 { lines.insert(t("updateBehind") + " \(behind)", at: 0) }
                     alert.informativeText = lines.joined(separator: "\n")
                     alert.addButton(withTitle: t("updateView")); alert.addButton(withTitle: t("cancel"))
-                    if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(URL(string: "https://github.com/lx3211/AniOnMac/commits")!) }
+                    if alert.runModal() == .alertFirstButtonReturn { NSWorkspace.shared.open(URL(string: "https://github.com/Yucheng0208/CHA-Cursor/commits/main/macos")!) }
                 } else {
                     alert.messageText = t("updateLatest")
                     alert.informativeText = t("updateCurrent") + " " + appVersion + (buildCommit.map { " (\($0.prefix(7)))" } ?? "") + "\n" + t("updateLatestPush") + "：" + message

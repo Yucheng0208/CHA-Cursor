@@ -1,8 +1,8 @@
-# Purin Pointer エンジニアリングガイド
+# CHA Cursor エンジニアリングガイド
 
 [English](engineering.md) · [繁體中文](engineering.tw.md) · **日本語** · [한국어](engineering.ko.md)
 
-Purin Pointer の構成、Windows とのやり取りの仕組み、そしてビルド・テスト・リリースの方法を説明します。
+CHA Cursor の構成、Windows とのやり取りの仕組み、そしてビルド・テスト・リリースの方法を説明します。
 
 ## 目次
 
@@ -35,10 +35,10 @@ Purin Pointer の構成、Windows とのやり取りの仕組み、そしてビ�
 ## 2. リポジトリ構成
 
 ```text
-PurinPointer.sln
+ChaCursor.sln
 Directory.Build.props          Version, nullable, implicit usings for every project
 src/
-  PurinPointer.Core/           Platform-neutral logic (net10.0, no WPF / Win32)
+  ChaCursor.Core/           Platform-neutral logic (net10.0, no WPF / Win32)
     Bitmap32.cs                BGRA image buffer and CursorFrame
     CursorFiles.cs             .cur / .ico / .ani readers and writers
     CursorRole.cs              The 17 Windows pointers and their registry names
@@ -47,7 +47,7 @@ src/
     Localization.cs            Loc: embedded string tables and language detection
     Versions.cs                Version comparison for the update check
     Strings/*.json             UI strings: en, zh-Hant, zh-Hans, ja, ko
-  PurinPointer/                The WPF app (net10.0-windows)
+  ChaCursor/                The WPF app (net10.0-windows)
     App.xaml(.cs)              Global styles, unhandled-error handler
     MainWindow.xaml(.cs)       Main window layout and event handlers
     TimelineWindow.xaml(.cs)   Frame ordering dialog
@@ -61,43 +61,43 @@ src/
     Assets/                    App icon (.ico) and sidebar logo
     app.manifest               asInvoker, PerMonitorV2
 tests/
-  PurinPointer.Tests/          Dependency-free test runner for PurinPointer.Core
+  ChaCursor.Tests/          Dependency-free test runner for ChaCursor.Core
 docs/                          This guide, the user guide, screenshots
 ```
 
-`PurinPointer.Core` は意図的に Windows に依存しない作りになっているため、どの OS でもビルドでき、テストも実行できます。WPF、WIC、レジストリに関わる処理はすべて `src/PurinPointer` にあります。
+`ChaCursor.Core` は意図的に Windows に依存しない作りになっているため、どの OS でもビルドでき、テストも実行できます。WPF、WIC、レジストリに関わる処理はすべて `src/ChaCursor` にあります。
 
 <a id="build-and-run"></a>
 ## 3. ビルドと実行
 
 **必要なもの**：[.NET 10 SDK](https://dotnet.microsoft.com/download)、または *.NET デスクトップ開発* ワークロードを含む Visual Studio 2026。アプリは Windows でのみ動作しますが、ソリューションは macOS や Linux でもビルドでき（`EnableWindowsTargeting`）、CI に便利です。
 
-**Visual Studio**：`PurinPointer.sln` を開き、`PurinPointer` をスタートアップ プロジェクトに設定して **F5** を押します。
+**Visual Studio**：`ChaCursor.sln` を開き、`ChaCursor` をスタートアップ プロジェクトに設定して **F5** を押します。
 
 **コマンドライン**（リポジトリのルートから）：
 
 アプリを実行する：
 
 ```powershell
-dotnet run --project src/PurinPointer
+dotnet run --project src/ChaCursor
 ```
 
 テストを実行する（どの OS でも可）：
 
 ```powershell
-dotnet run --project tests/PurinPointer.Tests
+dotnet run --project tests/ChaCursor.Tests
 ```
 
 単一ファイルのリリース用 `.exe` をビルドする（ARM の場合は `-r win-arm64` を使用）：
 
 ```powershell
-dotnet publish src/PurinPointer -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\win-x64
+dotnet publish src/ChaCursor -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\win-x64
 ```
 
-生成される `publish\win-x64\PurinPointer.exe` には .NET ランタイムが含まれているため、.NET がインストールされていない PC でも動作します。リリースビルドには `.pdb` は含まれません（`Directory.Build.props` の `DebugType=none`）。
+生成される `publish\win-x64\CHA-Cursor.exe` には .NET ランタイムが含まれているため、.NET がインストールされていない PC でも動作します。リリースビルドには `.pdb` は含まれません（`Directory.Build.props` の `DebugType=none`）。
 
 > [!NOTE]
-> スマート アプリ コントロールがオンの場合、ビルドしたばかりの署名のない `PurinPointer.dll` が Windows にブロックされることがあります（"An Application Control policy has blocked this file"）。判定はファイルごとに行われるため、Debug ビルドがブロックされても Release ビルドは実行できる、あるいはその逆の場合があります。一方の構成がブロックされたら、もう一方を試してください。
+> スマート アプリ コントロールがオンの場合、ビルドしたばかりの署名のない `CHA-Cursor.dll` が Windows にブロックされることがあります（"An Application Control policy has blocked this file"）。判定はファイルごとに行われるため、Debug ビルドがブロックされても Release ビルドは実行できる、あるいはその逆の場合があります。一方の構成がブロックされたら、もう一方を試してください。
 
 ## 4. アーキテクチャ
 
@@ -105,7 +105,7 @@ dotnet publish src/PurinPointer -c Release -r win-x64 --self-contained -p:Publis
 flowchart LR
     UI["MainWindow / TimelineWindow<br/>(XAML + コードビハインド)"] -- "操作" --> Studio
     Studio -- "Changed イベント" --> UI
-    Studio --> Core["PurinPointer.Core<br/>Library · AssetStore · CursorOps<br/>CursorFiles · ImageOps · Loc"]
+    Studio --> Core["ChaCursor.Core<br/>Library · AssetStore · CursorOps<br/>CursorFiles · ImageOps · Loc"]
     Studio --> CS["CursorSystem<br/>(レジストリ + SystemParametersInfo)"]
     Studio --> IL["ImageLoader<br/>(WPF / WIC デコード)"]
     CS --> Win[("HKCU\Control Panel\Cursors")]
@@ -186,7 +186,7 @@ flowchart LR
 
 1. 先にすべてのカーソルファイルを作成し、壊れたアセットがあれば Windows に触れる前に失敗させます。
 2. 現在の値の `CursorSnapshot` を `backups\<theme>.json` に保存します。
-3. `CursorSystem.ApplyRoles` が設定済みのロールだけを書き込み、その他はそのまま残し、配色名を `Purin Pointer`（`Scheme Source` = 1）に設定します。さらに `Control Panel\Cursors\Schemes` の下にも登録するため、従来の「マウスのプロパティ」ダイアログにも表示されます。
+3. `CursorSystem.ApplyRoles` が設定済みのロールだけを書き込み、その他はそのまま残し、配色名を `CHA Cursor`（`Scheme Source` = 1）に設定します。さらに `Control Panel\Cursors\Schemes` の下にも登録するため、従来の「マウスのプロパティ」ダイアログにも表示されます。
 4. 再読み込み（後述）を行い、テーマを `InUse` としてマークし、`cursors\` 内の参照されていないファイルを削除します。
 
 ### 再読み込みとポインターのサイズ
@@ -223,7 +223,7 @@ flowchart LR
 
 ## 9. ローカライズ
 
-文字列は `src/PurinPointer.Core/Strings/` にある JSON ファイルで、`Strings.<code>.json` として埋め込まれます。`Loc.Instance["key"]` は現在の言語、次に英語の順で検索し、見つからなければキーそのものを返します。
+文字列は `src/ChaCursor.Core/Strings/` にある JSON ファイルで、`Strings.<code>.json` として埋め込まれます。`Loc.Instance["key"]` は現在の言語、次に英語の順で検索し、見つからなければキーそのものを返します。
 
 言語を追加するには：
 
@@ -235,19 +235,19 @@ flowchart LR
 
 ## 10. テスト
 
-`tests/PurinPointer.Tests` は、名前付きのテスト用ラムダの一覧と小さな `Eq` / `True` ヘルパーを持つ、シンプルなコンソールアプリです。テストフレームワークは必要ありません。すべてのテストに合格した場合にのみ、終了コード 0 で終了します。
+`tests/ChaCursor.Tests` は、名前付きのテスト用ラムダの一覧と小さな `Eq` / `True` ヘルパーを持つ、シンプルなコンソールアプリです。テストフレームワークは必要ありません。すべてのテストに合格した場合にのみ、終了コード 0 で終了します。
 
 対象範囲：`.cur`/`.ani` の往復変換とエッジケース、フレームの正規化、GIF の合成、背景の削除、ホットスポットの書き出し、ライブラリ JSON の往復変換、テーマの追加・複製・削除、元に戻す操作の管理、モードとレジストリの対応、自然順ソート、バージョン比較、言語の検出、文字列テーブルの網羅性。
 
 テストを追加するには、`Program.cs` の `tests` リストに `("description", () => { ... })` のエントリを追加します。
 
-WPF 層（`src/PurinPointer`）には自動テストがありません。アプリを実行して確認してください。
+WPF 層（`src/ChaCursor`）には自動テストがありません。アプリを実行して確認してください。
 
 ## 11. リリース手順
 
 1. `Directory.Build.props` の `<Version>` を設定します（例：`1.0.1`）。アップデートの確認では、この値を GitHub の最新リリースのタグと比較します。
 2. テストを実行します。
-3. 両方のアーキテクチャ向けに発行し（[ビルドと実行](#build-and-run) を参照）、それぞれの `PurinPointer.exe` を `PurinPointer-win-x64.zip` と `PurinPointer-win-arm64.zip` として ZIP 圧縮します。
+3. 両方のアーキテクチャ向けに発行し（[ビルドと実行](#build-and-run) を参照）、それぞれの `CHA-Cursor.exe` を `CHA-Cursor-win-x64.zip` と `CHA-Cursor-win-arm64.zip` として ZIP 圧縮します。
 4. コミットしてプッシュし、`main` 上で `v<version>`（例：`v1.0.1`）というタグの GitHub リリースを作成して、両方の ZIP を添付します。
 
 タグは `Versions.IsNewer` が読み取ります。先頭の `v`（および初期の `v.0.1.0` タグのような余分な `.`）を無視してから、数値の部分を比較します。

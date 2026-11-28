@@ -6,5 +6,5 @@ artifacts/
 publish/
 .DS_Store
 # Release files staged in the repo root for uploading to GitHub
-/PurinPointer-win-*.zip
+/CHA-Cursor-win-*.zip
 /release-notes.md

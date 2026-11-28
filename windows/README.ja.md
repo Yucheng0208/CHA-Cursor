@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/logo.png" alt="Purin Pointer" width="240">
+  <img src="docs/images/logo.png" alt="CHA Cursor" width="240">
 </p>
 
-<h1 align="center">Purin Pointer</h1>
+<h1 align="center">CHA Cursor</h1>
 
 <p align="center">
   <b>Windows のためのアニメーションカーソル工房</b><br>
@@ -15,9 +15,9 @@
 
 ---
 
-Purin Pointer は AniOnMac の Windows 版です。`.ani`、`.cur`、PNG、GIF、または画像のフォルダを読み込み、ワンクリックで背景を削除し、ホットスポットを配置して、Windows のポインターとして適用できます。絵を描く技術も管理者権限も必要ありません。
+CHA Cursor は AniOnMac の Windows 版です。`.ani`、`.cur`、PNG、GIF、または画像のフォルダを読み込み、ワンクリックで背景を削除し、ホットスポットを配置して、Windows のポインターとして適用できます。絵を描く技術も管理者権限も必要ありません。
 
-![Purin Pointer のメインウィンドウ](docs/images/ja/main.png)
+![CHA Cursor のメインウィンドウ](docs/images/ja/main.png)
 
 ## 主な機能
 
@@ -35,10 +35,10 @@ Purin Pointer は AniOnMac の Windows 版です。`.ani`、`.cur`、PNG、GIF�
 
 ## ダウンロード
 
-1. [Releases](https://github.com/Yucheng0208/Purin-Pointer/releases/latest) から ZIP をダウンロードします。
-   - `PurinPointer-win-x64.zip`：ほとんどの Windows PC（Intel / AMD）
-   - `PurinPointer-win-arm64.zip`：ARM ノート PC（Snapdragon など）
-2. 展開して `PurinPointer.exe` を実行します。インストールも .NET の別途インストールも不要です。
+1. [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases/latest) から ZIP をダウンロードします。
+   - `CHA-Cursor-win-x64.zip`：ほとんどの Windows PC（Intel / AMD）
+   - `CHA-Cursor-win-arm64.zip`：ARM ノート PC（Snapdragon など）
+2. 展開して `CHA-Cursor.exe` を実行します。インストールも .NET の別途インストールも不要です。
 3. **Windows によって PC が保護されました** と表示された場合は、**詳細情報 → 実行** をクリックします。
 
 > [!IMPORTANT]
@@ -68,11 +68,11 @@ Windows 10 または Windows 11 が必要です。
 [.NET 10 SDK](https://dotnet.microsoft.com/download) が必要です。
 
 ```powershell
-dotnet run --project src/PurinPointer
+dotnet run --project src/ChaCursor
 ```
 
 ```powershell
-dotnet run --project tests/PurinPointer.Tests
+dotnet run --project tests/ChaCursor.Tests
 ```
 
 発行方法やプロジェクト構成については [エンジニアリングガイド](docs/engineering.ja.md) をご覧ください。

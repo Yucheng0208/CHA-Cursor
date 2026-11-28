@@ -2,7 +2,9 @@
 
 <img src="docs/images/icon.png" width="112" alt="AniOnMac 圖示">
 
-# AniOnMac
+# CHA Cursor
+
+Chest Hair Apartment Cursor，以 [AniOnMac](https://github.com/lx3211/AniOnMac) 為基礎
 
 **Mac 專屬的動態游標工作室**
 
@@ -10,7 +12,7 @@
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](#compatibility)
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
-[![Release](https://img.shields.io/github/v/release/lx3211/AniOnMac?color=8B5A2B)](https://github.com/lx3211/AniOnMac/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
 [English](README.md) · **繁體中文（臺灣）** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
@@ -37,27 +39,27 @@
 
 ## 安裝
 
-1. 從 [**Releases**](https://github.com/lx3211/AniOnMac/releases/latest) 下載 **`AniOnMac-macOS-universal.dmg`**。
-2. 按兩下 DMG，在打開的視窗裡把 **AniOnMac** 拖到「**應用程式**」資料夾。
-3. 退出磁碟映像檔：在 Finder 側欄按 **AniOnMac** 旁的退出按鈕（或拖到垃圾桶）。
-4. 從「**應用程式**」資料夾或 Launchpad 打開 **AniOnMac**。
+1. 從 [**Releases**](https://github.com/Yucheng0208/CHA-Cursor/releases/latest) 下載 **`CHA-Cursor-macOS-universal.dmg`**。
+2. 按兩下 DMG，在打開的視窗裡把 **CHA Cursor** 拖到「**應用程式**」資料夾。
+3. 退出磁碟映像檔：在 Finder 側欄按 **CHA Cursor** 旁的退出按鈕（或拖到垃圾桶）。
+4. 從「**應用程式**」資料夾或 Launchpad 打開 **CHA Cursor**。
 
 ### 允許第一次開啟
 
-AniOnMac 沒有經過 Apple 公證，所以第一次打開時 macOS 會擋下來：
+CHA Cursor 沒有經過 Apple 公證，所以第一次打開時 macOS 會擋下來：
 
-1. 出現「Apple 無法驗證 AniOnMac」的訊息時，按「**完成**」（不要丟到垃圾桶）。
+1. 出現「Apple 無法驗證 CHA Cursor」的訊息時，按「**完成**」（不要丟到垃圾桶）。
 2. 打開「**系統設定 → 隱私權與安全性**」，往下捲到「**安全性**」。
-3. 在「已阻擋 AniOnMac 以保護你的 Mac」旁邊，按「**強制打開**」。
+3. 在「已阻擋 CHA Cursor 以保護你的 Mac」旁邊，按「**強制打開**」。
 4. 輸入密碼或使用 Touch ID 確認，再在接著出現的對話框按「**強制打開**」。
 
-之後 AniOnMac 就能正常開啟。Apple 官方說明：[打開來自未識別開發者的 Mac App](https://support.apple.com/zh-tw/102445)。
+之後 CHA Cursor 就能正常開啟。Apple 官方說明：[打開來自未識別開發者的 Mac App](https://support.apple.com/zh-tw/102445)。
 
 > [!TIP]
 > 如果 macOS 顯示 App「**已損毀，無法打開**」，代表下載的檔案還被隔離。在「終端機」執行下面這行，再重新打開 App：
-> `xattr -dr com.apple.quarantine /Applications/AniOnMac.app`
+> `xattr -dr com.apple.quarantine "/Applications/CHA Cursor.app"`
 
-更新時，先結束 AniOnMac，再用新版取代「應用程式」裡的舊版即可，主題設定都會保留。另外也有 ZIP 版（`AniOnMac-macOS-universal.zip`）：解壓縮後把 `AniOnMac.app` 移到「應用程式」，其餘步驟相同。
+更新時，先結束 CHA Cursor，再用新版取代「應用程式」裡的舊版即可，主題設定都會保留。另外也有 ZIP 版（`CHA-Cursor-macOS-universal.zip`）：解壓縮後把 `CHA Cursor.app` 移到「應用程式」，其餘步驟相同。
 
 ## 快速開始
 
@@ -123,7 +125,7 @@ AniOnMac 沒有經過 Apple 公證，所以第一次打開時 macOS 會擋下來
 
 ```sh
 xcode-select --install          # 尚未安裝 Command Line Tools 時
-sh development/build.sh         # 建置 AniOnMac.app（arm64 + x86_64）
+sh development/build.sh         # 建置 CHA Cursor.app（arm64 + x86_64）
 sh development/test.sh          # 轉檔、游標與 App 狀態測試
 sh development/package.sh       # 打包成發佈用的 ZIP
 ```
@@ -158,7 +160,7 @@ sh development/package.sh       # 打包成發佈用的 ZIP
 ## 專案結構
 
 ```text
-AniOnMac/
+CHA-Cursor/
 ├── README.md / README.tw.md / README.ja.md / README.ko.md
 ├── docs/images/               # README 使用的圖片
 └── development/
@@ -178,10 +180,16 @@ AniOnMac/
 
 要新增語言，只要在 `development/resources/` 加一個含 `languageName` 的 `<語言代碼>.json`，App 就會自動列出
 
+## 問題回報
+
+遇到問題或有建議，歡迎到 [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues) 開一則 issue。附上 macOS 版本、Mac 機型（Apple Silicon 或 Intel）、操作步驟，能的話再加上截圖或游標檔，會更快找到原因。也可以從選單列的「**輔助說明 → 問題回報**」或「**關於**」視窗前往。
+
 ---
 
 <div align="center">
 
 作者 **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
+
+由**布丁老師YC**持續維護中 · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

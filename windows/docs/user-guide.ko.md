@@ -1,8 +1,8 @@
-# Purin Pointer 사용자 가이드
+# CHA Cursor 사용자 가이드
 
 [English](user-guide.md) · [繁體中文](user-guide.tw.md) · [日本語](user-guide.ja.md) · **한국어**
 
-이 가이드는 처음 실행부터 문제 해결까지 Purin Pointer 1.0의 모든 부분을 다룹니다. 버튼 이름은 앱에 표시되는 그대로 **굵게** 표시합니다.
+이 가이드는 처음 실행부터 문제 해결까지 CHA Cursor 1.0의 모든 부분을 다룹니다. 버튼 이름은 앱에 표시되는 그대로 **굵게** 표시합니다.
 
 ## 목차
 
@@ -25,17 +25,17 @@
 
 ## 1. 설치 및 첫 실행
 
-1. [Releases](https://github.com/Yucheng0208/Purin-Pointer/releases/latest)에서 다운로드합니다.
-   - `PurinPointer-win-x64.zip`: 대부분의 Windows PC(Intel / AMD)
-   - `PurinPointer-win-arm64.zip`: ARM 노트북(Snapdragon 등)
+1. [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)에서 다운로드합니다.
+   - `CHA-Cursor-win-x64.zip`: 대부분의 Windows PC(Intel / AMD)
+   - `CHA-Cursor-win-arm64.zip`: ARM 노트북(Snapdragon 등)
 2. ZIP 파일을 원하는 곳에 압축 해제합니다. 예를 들어 문서 폴더도 좋습니다.
-3. `PurinPointer.exe`를 더블클릭합니다. 설치할 것이 없으며 .NET이 내장되어 있습니다.
+3. `CHA-Cursor.exe`를 더블클릭합니다. 설치할 것이 없으며 .NET이 내장되어 있습니다.
 
 **Windows에 "Windows의 PC 보호"가 표시되면** **추가 정보**를 클릭한 다음 **실행**을 클릭합니다. 압축을 풀기 전에 ZIP 파일을 마우스 오른쪽 버튼으로 클릭하고 **속성**을 선택한 뒤 **차단 해제**를 체크해도 됩니다.
 
 **Windows가 앱을 차단했다고 알리고 "실행" 버튼이 없다면** 스마트 앱 컨트롤이 켜져 있는 것입니다. 릴리스는 코드 서명되어 있지 않으므로, 이 모드에서는 Windows 11이 바로 차단합니다. 대신 소스에서 앱을 빌드하세요([엔지니어링 가이드](engineering.ko.md#build-and-run) 참고).
 
-Purin Pointer는 관리자 권한을 요구하지 않습니다. 현재 사용자의 포인터 설정만 변경합니다.
+CHA Cursor는 관리자 권한을 요구하지 않습니다. 현재 사용자의 포인터 설정만 변경합니다.
 
 처음 실행하면 앱이 시스템 언어로 열리고 빈 테마 하나를 만듭니다.
 
@@ -186,7 +186,7 @@ Purin Pointer는 관리자 권한을 요구하지 않습니다. 현재 사용자
 - 슬라이더를 드래그합니다(32–256px, 16 단위). 슬라이더를 놓으면 새 크기가 적용됩니다.
 - **32px로 재설정**은 Windows 기본 크기로 되돌립니다.
 
-이 크기는 현재 테마뿐 아니라 모든 포인터와 모든 앱에 적용됩니다. Purin Pointer는 고해상도(High DPI) 화면에서도 선명하게 보이도록, 적용할 커서 파일을 포인터 크기의 두 배로 만듭니다.
+이 크기는 현재 테마뿐 아니라 모든 포인터와 모든 앱에 적용됩니다. CHA Cursor는 고해상도(High DPI) 화면에서도 선명하게 보이도록, 적용할 커서 파일을 포인터 크기의 두 배로 만듭니다.
 
 ## 11. 테마 적용과 되돌리기
 
@@ -222,7 +222,7 @@ Purin Pointer는 관리자 권한을 요구하지 않습니다. 현재 사용자
 | `native-reset-recovery.json` | 마지막으로 *Windows 기본 포인터로 복원*을 실행하기 전의 포인터 설정 |
 | `error.log` | 예기치 않은 오류의 세부 정보(버그 보고용) |
 
-**제거하려면**: 먼저 **Windows 기본 포인터로 복원**을 클릭하고(그렇지 않으면 Windows가 삭제될 파일을 계속 가리키게 됩니다), 앱을 닫은 다음 `PurinPointer.exe`와 위 폴더를 삭제합니다.
+**제거하려면**: 먼저 **Windows 기본 포인터로 복원**을 클릭하고(그렇지 않으면 Windows가 삭제될 파일을 계속 가리키게 됩니다), 앱을 닫은 다음 `CHA-Cursor.exe`와 위 폴더를 삭제합니다.
 
 ## 14. 문제 해결
 
@@ -242,7 +242,7 @@ Purin Pointer는 관리자 권한을 요구하지 않습니다. 현재 사용자
 다른 프로그램이나 Windows 설정에서 바꿨을 수 있습니다. 여기서 다시 설정하세요. 두 곳은 같은 설정을 사용합니다.
 
 **"작업을 완료할 수 없음"이 표시됩니다.**
-메시지에 원인이 표시됩니다. `error.log`가 언급되어 있다면 [GitHub Issues](https://github.com/Yucheng0208/Purin-Pointer/issues)에 문제를 보고할 때 그 파일을 첨부하세요.
+메시지에 원인이 표시됩니다. `error.log`가 언급되어 있다면 [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues)에 문제를 보고할 때 그 파일을 첨부하세요.
 
 **처음부터 다시 시작하고 싶습니다.**
 앱을 닫고 `library.json`을 삭제하세요(모든 테마가 삭제됩니다). 다음에 실행하면 새로 만들어집니다.

@@ -1,8 +1,8 @@
-# Purin Pointer Engineering Guide
+# CHA Cursor Engineering Guide
 
 **English** · [繁體中文](engineering.tw.md) · [日本語](engineering.ja.md) · [한국어](engineering.ko.md)
 
-How Purin Pointer is built, how it talks to Windows, and how to build, test and release it.
+How CHA Cursor is built, how it talks to Windows, and how to build, test and release it.
 
 ## Contents
 
@@ -35,10 +35,10 @@ How Purin Pointer is built, how it talks to Windows, and how to build, test and 
 ## 2. Repository layout
 
 ```text
-PurinPointer.sln
+ChaCursor.sln
 Directory.Build.props          Version, nullable, implicit usings for every project
 src/
-  PurinPointer.Core/           Platform-neutral logic (net10.0, no WPF / Win32)
+  ChaCursor.Core/           Platform-neutral logic (net10.0, no WPF / Win32)
     Bitmap32.cs                BGRA image buffer and CursorFrame
     CursorFiles.cs             .cur / .ico / .ani readers and writers
     CursorRole.cs              The 17 Windows pointers and their registry names
@@ -47,7 +47,7 @@ src/
     Localization.cs            Loc: embedded string tables and language detection
     Versions.cs                Version comparison for the update check
     Strings/*.json             UI strings: en, zh-Hant, zh-Hans, ja, ko
-  PurinPointer/                The WPF app (net10.0-windows)
+  ChaCursor/                The WPF app (net10.0-windows)
     App.xaml(.cs)              Global styles, unhandled-error handler
     MainWindow.xaml(.cs)       Main window layout and event handlers
     TimelineWindow.xaml(.cs)   Frame ordering dialog
@@ -61,43 +61,43 @@ src/
     Assets/                    App icon (.ico) and sidebar logo
     app.manifest               asInvoker, PerMonitorV2
 tests/
-  PurinPointer.Tests/          Dependency-free test runner for PurinPointer.Core
+  ChaCursor.Tests/          Dependency-free test runner for ChaCursor.Core
 docs/                          This guide, the user guide, screenshots
 ```
 
-`PurinPointer.Core` deliberately has no Windows dependencies, so it builds and its tests run on any OS. Everything that touches WPF, WIC or the registry lives in `src/PurinPointer`.
+`ChaCursor.Core` deliberately has no Windows dependencies, so it builds and its tests run on any OS. Everything that touches WPF, WIC or the registry lives in `src/ChaCursor`.
 
 <a id="build-and-run"></a>
 ## 3. Build and run
 
 **Requirements**: the [.NET 10 SDK](https://dotnet.microsoft.com/download), or Visual Studio 2026 with the *.NET desktop development* workload. The app runs only on Windows; the solution also builds on macOS and Linux (`EnableWindowsTargeting`), which is useful for CI.
 
-**Visual Studio**: open `PurinPointer.sln`, set `PurinPointer` as the startup project, press **F5**.
+**Visual Studio**: open `ChaCursor.sln`, set `ChaCursor` as the startup project, press **F5**.
 
 **Command line** (from the repository root):
 
 Run the app:
 
 ```powershell
-dotnet run --project src/PurinPointer
+dotnet run --project src/ChaCursor
 ```
 
 Run the tests (any OS):
 
 ```powershell
-dotnet run --project tests/PurinPointer.Tests
+dotnet run --project tests/ChaCursor.Tests
 ```
 
 Build a single-file release `.exe` (use `-r win-arm64` for ARM):
 
 ```powershell
-dotnet publish src/PurinPointer -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\win-x64
+dotnet publish src/ChaCursor -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\win-x64
 ```
 
-The result, `publish\win-x64\PurinPointer.exe`, contains the .NET runtime, so it runs on a PC without .NET installed. Release builds ship no `.pdb` (`DebugType=none` in `Directory.Build.props`).
+The result, `publish\win-x64\CHA-Cursor.exe`, contains the .NET runtime, so it runs on a PC without .NET installed. Release builds ship no `.pdb` (`DebugType=none` in `Directory.Build.props`).
 
 > [!NOTE]
-> With Smart App Control on, Windows may block a freshly built, unsigned `PurinPointer.dll` ("An Application Control policy has blocked this file"). The decision is per file, so a Release build can run where a Debug build is blocked, or the other way round. If one configuration is blocked, try the other.
+> With Smart App Control on, Windows may block a freshly built, unsigned `CHA-Cursor.dll` ("An Application Control policy has blocked this file"). The decision is per file, so a Release build can run where a Debug build is blocked, or the other way round. If one configuration is blocked, try the other.
 
 ## 4. Architecture
 
@@ -105,7 +105,7 @@ The result, `publish\win-x64\PurinPointer.exe`, contains the .NET runtime, so it
 flowchart LR
     UI["MainWindow / TimelineWindow<br/>(XAML + code-behind)"] -- "actions" --> Studio
     Studio -- "Changed event" --> UI
-    Studio --> Core["PurinPointer.Core<br/>Library · AssetStore · CursorOps<br/>CursorFiles · ImageOps · Loc"]
+    Studio --> Core["ChaCursor.Core<br/>Library · AssetStore · CursorOps<br/>CursorFiles · ImageOps · Loc"]
     Studio --> CS["CursorSystem<br/>(registry + SystemParametersInfo)"]
     Studio --> IL["ImageLoader<br/>(WPF / WIC decoding)"]
     CS --> Win[("HKCU\Control Panel\Cursors")]
@@ -186,7 +186,7 @@ Everything is per user, under `HKEY_CURRENT_USER\Control Panel\Cursors`, the sam
 
 1. Build every cursor file first, so a broken asset fails before Windows is touched.
 2. Save a `CursorSnapshot` of the current values to `backups\<theme>.json`.
-3. `CursorSystem.ApplyRoles` writes only the filled roles, keeps the others, sets the scheme name to `Purin Pointer` (`Scheme Source` = 1), and also registers it under `Control Panel\Cursors\Schemes`, so it appears in the classic Mouse Properties dialog.
+3. `CursorSystem.ApplyRoles` writes only the filled roles, keeps the others, sets the scheme name to `CHA Cursor` (`Scheme Source` = 1), and also registers it under `Control Panel\Cursors\Schemes`, so it appears in the classic Mouse Properties dialog.
 4. Reload (below), mark the theme `InUse`, delete unreferenced files in `cursors\`.
 
 ### Reloading and the pointer size
@@ -223,7 +223,7 @@ On start-up, `Studio.Load` clears `InUse` unless `CursorSystem.UsesAppCursors()`
 
 ## 9. Localisation
 
-Strings are JSON files in `src/PurinPointer.Core/Strings/`, embedded as `Strings.<code>.json`. `Loc.Instance["key"]` looks up the current language, then English, then returns the key itself.
+Strings are JSON files in `src/ChaCursor.Core/Strings/`, embedded as `Strings.<code>.json`. `Loc.Instance["key"]` looks up the current language, then English, then returns the key itself.
 
 To add a language:
 
@@ -235,19 +235,19 @@ To add a language:
 
 ## 10. Tests
 
-`tests/PurinPointer.Tests` is a plain console app with a list of named test lambdas and small `Eq` / `True` helpers; no test framework is needed. It exits with code 0 only if every test passes.
+`tests/ChaCursor.Tests` is a plain console app with a list of named test lambdas and small `Eq` / `True` helpers; no test framework is needed. It exits with code 0 only if every test passes.
 
 Covered: `.cur`/`.ani` round trips and edge cases, frame normalisation, GIF composition, background removal, hotspot export, library JSON round trip, theme add/duplicate/remove, undo bookkeeping, mode → registry mapping, natural sort, version comparison, language detection, and string-table completeness.
 
 To add a test, append a `("description", () => { ... })` entry to the `tests` list in `Program.cs`.
 
-The WPF layer (`src/PurinPointer`) has no automated tests; check it by running the app.
+The WPF layer (`src/ChaCursor`) has no automated tests; check it by running the app.
 
 ## 11. Releasing
 
 1. Set `<Version>` in `Directory.Build.props` (for example `1.0.1`). The update check compares this against the latest GitHub release tag.
 2. Run the tests.
-3. Publish both architectures (see [Build and run](#build-and-run)) and zip each `PurinPointer.exe` as `PurinPointer-win-x64.zip` and `PurinPointer-win-arm64.zip`.
+3. Publish both architectures (see [Build and run](#build-and-run)) and zip each `CHA-Cursor.exe` as `CHA-Cursor-win-x64.zip` and `CHA-Cursor-win-arm64.zip`.
 4. Commit, push, then create a GitHub release with the tag `v<version>` (for example `v1.0.1`) on `main`, and attach both ZIPs.
 
 Tags are read by `Versions.IsNewer`, which ignores a leading `v` (and a stray `.`, as in the early `v.0.1.0` tag), then compares numeric parts.

@@ -75,10 +75,10 @@
   "frameIntervalHint": "画像からアニメーションを作るときの 1 コマあたりの表示時間",
   "tooManyFrames": "1 つのアニメーションカーソルに使える画像は最大 24 枚です",
   "languageRelaunch": "メニューバーの言語は App を再度開くと反映されます",
-  "about": "AniOnMac について",
+  "about": "CHA Cursor について",
   "aboutShort": "このアプリについて",
-  "authorLine": "作者：lx3211",
-  "projectPage": "AniOnMac の GitHub ページ",
+  "authorLine": "オリジナル版の作者：lx3211",
+  "projectPage": "CHA Cursor の GitHub ページ",
   "aboutDescription": "Mac のためのアニメーションカーソル工房\n.ani・PNG・GIF を読み込み、ワンクリックで背景を削除、サイズとホットスポットを調整して自分だけのカーソルに",
   "backgroundHeading": "04  背景を削除",
   "autoRemove": "自動で削除",
@@ -130,5 +130,9 @@
   "style.jagged": "ギザギザ",
   "styleHint.smooth": "なめらかに拡大縮小し、輪郭も柔らかく描きます",
   "styleHint.pixel": "粗いマス目で描くので、ドットが見えます",
-  "styleHint.jagged": "中はなめらかですが、輪郭は昔のカーソルのようなギザギザになります"
+  "styleHint.jagged": "中はなめらかですが、輪郭は昔のカーソルのようなギザギザになります",
+  "maintainerLine": "布丁老師YC がメンテナンスを続けています",
+  "aboutOrigin": "lx3211 によるオリジナル版 AniOnMac をもとに、新機能を加えて CHA Cursor に改名した新しいバージョンです",
+  "reportIssue": "不具合の報告",
+  "reportIssueHint": "不具合やご要望は GitHub Issues でお知らせください"
 }

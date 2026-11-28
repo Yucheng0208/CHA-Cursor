@@ -1,8 +1,8 @@
-# Purin Pointer 工程說明
+# CHA Cursor 工程說明
 
 [English](engineering.md) · **繁體中文** · [日本語](engineering.ja.md) · [한국어](engineering.ko.md)
 
-說明 Purin Pointer 的架構、它如何與 Windows 溝通，以及如何建置、測試與發佈。
+說明 CHA Cursor 的架構、它如何與 Windows 溝通，以及如何建置、測試與發佈。
 
 ## 目錄
 
@@ -35,10 +35,10 @@
 ## 2. 專案結構
 
 ```text
-PurinPointer.sln
+ChaCursor.sln
 Directory.Build.props          所有專案共用的版本、nullable、implicit usings
 src/
-  PurinPointer.Core/           與平台無關的邏輯（net10.0，不含 WPF／Win32）
+  ChaCursor.Core/           與平台無關的邏輯（net10.0，不含 WPF／Win32）
     Bitmap32.cs                BGRA 影像緩衝區與 CursorFrame
     CursorFiles.cs             .cur／.ico／.ani 的讀取與寫入
     CursorRole.cs              17 種 Windows 指標與它們的登錄檔名稱
@@ -47,7 +47,7 @@ src/
     Localization.cs            Loc：內嵌字串表與語言偵測
     Versions.cs                更新檢查用的版本比較
     Strings/*.json             介面文字：en、zh-Hant、zh-Hans、ja、ko
-  PurinPointer/                WPF 程式（net10.0-windows）
+  ChaCursor/                WPF 程式（net10.0-windows）
     App.xaml(.cs)              全域樣式、未處理例外的處理
     MainWindow.xaml(.cs)       主視窗版面與事件處理
     TimelineWindow.xaml(.cs)   畫格排序對話框
@@ -61,43 +61,43 @@ src/
     Assets/                    程式圖示（.ico）與側欄 logo
     app.manifest               asInvoker、PerMonitorV2
 tests/
-  PurinPointer.Tests/          PurinPointer.Core 的測試程式，不依賴任何測試框架
+  ChaCursor.Tests/          ChaCursor.Core 的測試程式，不依賴任何測試框架
 docs/                          本說明、操作手冊、截圖
 ```
 
-`PurinPointer.Core` 刻意不依賴 Windows，所以可以在任何作業系統上建置與執行測試。所有用到 WPF、WIC 或登錄檔的程式碼都放在 `src/PurinPointer`。
+`ChaCursor.Core` 刻意不依賴 Windows，所以可以在任何作業系統上建置與執行測試。所有用到 WPF、WIC 或登錄檔的程式碼都放在 `src/ChaCursor`。
 
 <a id="build-and-run"></a>
 ## 3. 建置與執行
 
 **需求**：[.NET 10 SDK](https://dotnet.microsoft.com/download)，或安裝了「.NET 桌面開發」工作負載的 Visual Studio 2026。程式只能在 Windows 上執行；方案在 macOS 與 Linux 上也能建置（`EnableWindowsTargeting`），方便用於 CI。
 
-**Visual Studio**：開啟 `PurinPointer.sln`，把 `PurinPointer` 設為啟動專案，按 **F5**。
+**Visual Studio**：開啟 `ChaCursor.sln`，把 `ChaCursor` 設為啟動專案，按 **F5**。
 
 **命令列**（在 repo 根目錄執行）：
 
 執行程式：
 
 ```powershell
-dotnet run --project src/PurinPointer
+dotnet run --project src/ChaCursor
 ```
 
 執行測試（任何作業系統都可以）：
 
 ```powershell
-dotnet run --project tests/PurinPointer.Tests
+dotnet run --project tests/ChaCursor.Tests
 ```
 
 建置單一檔案的發佈版 `.exe`（ARM 版改用 `-r win-arm64`）：
 
 ```powershell
-dotnet publish src/PurinPointer -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\win-x64
+dotnet publish src/ChaCursor -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -o publish\win-x64
 ```
 
-產生的 `publish\win-x64\PurinPointer.exe` 內含 .NET 執行環境，在沒有安裝 .NET 的電腦上也能執行。Release 版不附 `.pdb`（`Directory.Build.props` 裡的 `DebugType=none`）。
+產生的 `publish\win-x64\CHA-Cursor.exe` 內含 .NET 執行環境，在沒有安裝 .NET 的電腦上也能執行。Release 版不附 `.pdb`（`Directory.Build.props` 裡的 `DebugType=none`）。
 
 > [!NOTE]
-> 開啟「智慧型應用程式控制」時，Windows 可能會封鎖剛建置、沒有簽章的 `PurinPointer.dll`（「應用程式控制原則已封鎖此檔案」）。這是逐檔判斷的，所以可能 Release 版能執行而 Debug 版被封鎖，反之亦然。其中一種被封鎖時，可以試試另一種。
+> 開啟「智慧型應用程式控制」時，Windows 可能會封鎖剛建置、沒有簽章的 `CHA-Cursor.dll`（「應用程式控制原則已封鎖此檔案」）。這是逐檔判斷的，所以可能 Release 版能執行而 Debug 版被封鎖，反之亦然。其中一種被封鎖時，可以試試另一種。
 
 ## 4. 架構
 
@@ -105,7 +105,7 @@ dotnet publish src/PurinPointer -c Release -r win-x64 --self-contained -p:Publis
 flowchart LR
     UI["MainWindow / TimelineWindow<br/>(XAML + code-behind)"] -- "動作" --> Studio
     Studio -- "Changed 事件" --> UI
-    Studio --> Core["PurinPointer.Core<br/>Library · AssetStore · CursorOps<br/>CursorFiles · ImageOps · Loc"]
+    Studio --> Core["ChaCursor.Core<br/>Library · AssetStore · CursorOps<br/>CursorFiles · ImageOps · Loc"]
     Studio --> CS["CursorSystem<br/>(登錄檔 + SystemParametersInfo)"]
     Studio --> IL["ImageLoader<br/>(WPF / WIC 解碼)"]
     CS --> Win[("HKCU\Control Panel\Cursors")]
@@ -186,7 +186,7 @@ flowchart LR
 
 1. 先產生所有游標檔，素材有問題時在動到 Windows 之前就會失敗。
 2. 把目前的設定存成 `CursorSnapshot`，寫到 `backups\<theme>.json`。
-3. `CursorSystem.ApplyRoles` 只寫入有填的指標、保留其他指標，把配置名稱設為 `Purin Pointer`（`Scheme Source` = 1），並同時登錄到 `Control Panel\Cursors\Schemes`，讓它出現在傳統的「滑鼠內容」對話框中。
+3. `CursorSystem.ApplyRoles` 只寫入有填的指標、保留其他指標，把配置名稱設為 `CHA Cursor`（`Scheme Source` = 1），並同時登錄到 `Control Panel\Cursors\Schemes`，讓它出現在傳統的「滑鼠內容」對話框中。
 4. 重新載入（見下方），把主題標為 `InUse`，並刪除 `cursors\` 裡沒有被參照的檔案。
 
 ### 重新載入與指標大小
@@ -223,7 +223,7 @@ flowchart LR
 
 ## 9. 多國語言
 
-介面文字是 `src/PurinPointer.Core/Strings/` 裡的 JSON 檔，以 `Strings.<code>.json` 的名稱內嵌。`Loc.Instance["key"]` 會先找目前的語言，再找英文，最後回傳 key 本身。
+介面文字是 `src/ChaCursor.Core/Strings/` 裡的 JSON 檔，以 `Strings.<code>.json` 的名稱內嵌。`Loc.Instance["key"]` 會先找目前的語言，再找英文，最後回傳 key 本身。
 
 新增語言的步驟：
 
@@ -235,19 +235,19 @@ flowchart LR
 
 ## 10. 測試
 
-`tests/PurinPointer.Tests` 是一個普通的主控台程式，包含一串具名的測試 lambda 與簡單的 `Eq`／`True` 輔助函式，不需要測試框架。只有全部通過時才會以代碼 0 結束。
+`tests/ChaCursor.Tests` 是一個普通的主控台程式，包含一串具名的測試 lambda 與簡單的 `Eq`／`True` 輔助函式，不需要測試框架。只有全部通過時才會以代碼 0 結束。
 
 涵蓋範圍：`.cur`／`.ani` 的來回轉換與邊界情況、畫格正規化、GIF 合成、去背、定位點輸出、主題庫 JSON 來回轉換、主題新增／複製／刪除、復原紀錄、模式與登錄檔的對應、自然排序、版本比較、語言偵測，以及字串表是否完整。
 
 新增測試時，在 `Program.cs` 的 `tests` 清單加入一筆 `("描述", () => { ... })`。
 
-WPF 層（`src/PurinPointer`）沒有自動化測試，請實際執行程式確認。
+WPF 層（`src/ChaCursor`）沒有自動化測試，請實際執行程式確認。
 
 ## 11. 發佈流程
 
 1. 修改 `Directory.Build.props` 裡的 `<Version>`（例如 `1.0.1`）。更新檢查會拿它和 GitHub 最新 release 的標籤比較。
 2. 執行測試。
-3. 發佈兩種架構（見[建置與執行](#build-and-run)），把各自的 `PurinPointer.exe` 壓縮成 `PurinPointer-win-x64.zip` 與 `PurinPointer-win-arm64.zip`。
+3. 發佈兩種架構（見[建置與執行](#build-and-run)），把各自的 `CHA-Cursor.exe` 壓縮成 `CHA-Cursor-win-x64.zip` 與 `CHA-Cursor-win-arm64.zip`。
 4. Commit 並 push，接著在 GitHub 以 `main` 建立標籤為 `v<版本>`（例如 `v1.0.1`）的 release，並附上兩個 ZIP。
 
 標籤由 `Versions.IsNewer` 讀取：它會忽略開頭的 `v`（以及早期 `v.0.1.0` 標籤裡多出來的 `.`），再逐段比較數字。

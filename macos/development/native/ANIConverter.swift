@@ -146,7 +146,7 @@ func convert(_ source: URL, to output: URL, size: Double, hotspot: [Double]? = n
     }
     let tick = ani.rates.reduce(0, gcd)
     let total = ani.rates.reduce(0) { $0 + $1 / tick }
-    try require(total <= 25, "This version of AniOnMac accepts at most 25 animation steps; preserving this ANI timing would exceed that limit")
+    try require(total <= 25, "This version of CHA Cursor accepts at most 25 animation steps; preserving this ANI timing would exceed that limit")
     var playback = zip(ani.sequence, ani.rates).flatMap { Array(repeating: $0.0, count: $0.1 / tick) }
     // 25-step registration fails on the tested WindowServer. Prefer removing
     // an adjacent duplicate; otherwise resample by omitting the last step.

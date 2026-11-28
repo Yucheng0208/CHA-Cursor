@@ -12,8 +12,8 @@ import unittest
 import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
-CORE = ROOT / 'AniOnMac.app/Contents/Resources/anicore'
-CTL = ROOT / 'AniOnMac.app/Contents/Resources/cursorctl'
+CORE = ROOT / 'CHA Cursor.app/Contents/Resources/anicore'
+CTL = ROOT / 'CHA Cursor.app/Contents/Resources/cursorctl'
 
 
 def png_chunk(kind, data):

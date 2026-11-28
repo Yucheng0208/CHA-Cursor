@@ -75,10 +75,10 @@
   "frameIntervalHint": "이미지로 애니메이션을 만들 때 각 프레임을 표시하는 시간",
   "tooManyFrames": "애니메이션 커서 하나에는 이미지를 최대 24장까지 사용할 수 있습니다",
   "languageRelaunch": "메뉴 막대 언어는 앱을 다시 열면 적용됩니다",
-  "about": "AniOnMac 정보",
+  "about": "CHA Cursor 정보",
   "aboutShort": "정보",
-  "authorLine": "제작자: lx3211",
-  "projectPage": "AniOnMac GitHub 페이지",
+  "authorLine": "원작자: lx3211",
+  "projectPage": "CHA Cursor GitHub 페이지",
   "aboutDescription": "Mac을 위한 애니메이션 커서 스튜디오\n.ani, PNG, GIF를 가져와 한 번에 배경을 지우고 크기와 핫스팟을 조정해 나만의 커서를 만드세요",
   "backgroundHeading": "04  배경 제거",
   "autoRemove": "자동 제거",
@@ -130,5 +130,9 @@
   "style.jagged": "계단 테두리",
   "styleHint.smooth": "부드럽게 크기를 조절하고 테두리도 부드럽게 그립니다",
   "styleHint.pixel": "굵은 격자로 그려 픽셀 하나하나가 보입니다",
-  "styleHint.jagged": "안쪽은 부드럽고 테두리는 옛날 커서처럼 계단 모양입니다"
+  "styleHint.jagged": "안쪽은 부드럽고 테두리는 옛날 커서처럼 계단 모양입니다",
+  "maintainerLine": "布丁老師YC가 계속 유지 관리하고 있습니다",
+  "aboutOrigin": "lx3211의 AniOnMac 원본을 바탕으로 새 기능을 더하고 이름을 CHA Cursor로 바꾼 새 버전입니다",
+  "reportIssue": "문제 신고",
+  "reportIssueHint": "문제나 제안이 있으면 GitHub Issues에 알려 주세요"
 }

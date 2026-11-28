@@ -1,8 +1,8 @@
-# Purin Pointer User Guide
+# CHA Cursor User Guide
 
 **English** · [繁體中文](user-guide.tw.md) · [日本語](user-guide.ja.md) · [한국어](user-guide.ko.md)
 
-This guide covers every part of Purin Pointer 1.0, from the first launch to troubleshooting. Button names appear in **bold** exactly as they are shown in the app.
+This guide covers every part of CHA Cursor 1.0, from the first launch to troubleshooting. Button names appear in **bold** exactly as they are shown in the app.
 
 ## Contents
 
@@ -25,17 +25,17 @@ This guide covers every part of Purin Pointer 1.0, from the first launch to trou
 
 ## 1. Install and first launch
 
-1. Download from [Releases](https://github.com/Yucheng0208/Purin-Pointer/releases/latest):
-   - `PurinPointer-win-x64.zip` for most Windows PCs (Intel / AMD)
-   - `PurinPointer-win-arm64.zip` for ARM laptops (such as Snapdragon)
+1. Download from [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases/latest):
+   - `CHA-Cursor-win-x64.zip` for most Windows PCs (Intel / AMD)
+   - `CHA-Cursor-win-arm64.zip` for ARM laptops (such as Snapdragon)
 2. Extract the ZIP anywhere, for example to your Documents folder.
-3. Double-click `PurinPointer.exe`. There is nothing to install, and .NET is built in.
+3. Double-click `CHA-Cursor.exe`. There is nothing to install, and .NET is built in.
 
 **If Windows shows "Windows protected your PC"**, click **More info**, then **Run anyway**. You can also right-click the ZIP before extracting, choose **Properties**, and tick **Unblock**.
 
 **If Windows says the app was blocked and offers no "Run anyway"**, Smart App Control is on. Releases are not code-signed, so Windows 11 blocks them outright in that mode. Build the app from source instead (see the [engineering guide](engineering.md#build-and-run)).
 
-Purin Pointer never asks for administrator rights. It only changes your own user's pointer settings.
+CHA Cursor never asks for administrator rights. It only changes your own user's pointer settings.
 
 On first launch, the app opens in your system language and creates one empty theme.
 
@@ -186,7 +186,7 @@ Display scaling can make the real pointer look slightly larger or smaller than t
 - Drag the slider (32 to 256 px, in steps of 16). The new size takes effect when you release it.
 - **Reset to 32 px** returns to the Windows default size.
 
-This size applies to every pointer and every app, not just the current theme. Purin Pointer builds the applied cursor files at twice the pointer size so they stay sharp on high-DPI screens.
+This size applies to every pointer and every app, not just the current theme. CHA Cursor builds the applied cursor files at twice the pointer size so they stay sharp on high-DPI screens.
 
 ## 11. Applying, undoing and restoring
 
@@ -222,7 +222,7 @@ Everything is kept in `%LOCALAPPDATA%\PurinPointer\` (paste that into the Explor
 | `native-reset-recovery.json` | Pointer settings from before the last *Restore Windows appearance* |
 | `error.log` | Details of unexpected errors, for bug reports |
 
-**To uninstall**: click **Restore Windows appearance** first (otherwise Windows keeps pointing at files that will be deleted), close the app, then delete `PurinPointer.exe` and the folder above.
+**To uninstall**: click **Restore Windows appearance** first (otherwise Windows keeps pointing at files that will be deleted), close the app, then delete `CHA-Cursor.exe` and the folder above.
 
 ## 14. Troubleshooting
 
@@ -242,7 +242,7 @@ Click **Restore original**, change **Tolerance**, and try again. For backgrounds
 Another program or Windows Settings may have changed it. Set it again here; both places use the same setting.
 
 **"Unable to complete" appears.**
-The message shows the reason. If it mentions `error.log`, include that file when reporting the problem on [GitHub Issues](https://github.com/Yucheng0208/Purin-Pointer/issues).
+The message shows the reason. If it mentions `error.log`, include that file when reporting the problem on [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues).
 
 **I want to start over.**
 Close the app and delete `library.json` (this deletes all themes). The next launch creates a fresh one.

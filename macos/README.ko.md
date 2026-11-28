@@ -2,7 +2,9 @@
 
 <img src="docs/images/icon.png" width="112" alt="AniOnMac 아이콘">
 
-# AniOnMac
+# CHA Cursor
+
+Chest Hair Apartment Cursor ([AniOnMac](https://github.com/lx3211/AniOnMac) 기반)
 
 **Mac을 위한 애니메이션 커서 스튜디오**
 
@@ -10,7 +12,7 @@
 
 [![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](#compatibility)
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
-[![Release](https://img.shields.io/github/v/release/lx3211/AniOnMac?color=8B5A2B)](https://github.com/lx3211/AniOnMac/releases/latest)
+[![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
 [English](README.md) · [繁體中文（臺灣）](README.tw.md) · [日本語](README.ja.md) · **한국어**
 
@@ -37,27 +39,27 @@
 
 ## 설치
 
-1. [**Releases**](https://github.com/lx3211/AniOnMac/releases/latest)에서 **`AniOnMac-macOS-universal.dmg`**를 내려받습니다.
-2. DMG를 두 번 클릭하고, 열린 창에서 **AniOnMac**을 **응용 프로그램** 폴더로 끌어 놓습니다.
-3. 디스크 이미지를 꺼냅니다. Finder 사이드바에서 **AniOnMac** 옆의 꺼내기 버튼을 클릭합니다(휴지통으로 끌어도 됩니다).
-4. **응용 프로그램** 폴더나 Launchpad에서 **AniOnMac**을 엽니다.
+1. [**Releases**](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)에서 **`CHA-Cursor-macOS-universal.dmg`**를 내려받습니다.
+2. DMG를 두 번 클릭하고, 열린 창에서 **CHA Cursor**을 **응용 프로그램** 폴더로 끌어 놓습니다.
+3. 디스크 이미지를 꺼냅니다. Finder 사이드바에서 **CHA Cursor** 옆의 꺼내기 버튼을 클릭합니다(휴지통으로 끌어도 됩니다).
+4. **응용 프로그램** 폴더나 Launchpad에서 **CHA Cursor**을 엽니다.
 
 ### 처음 실행 허용하기
 
-AniOnMac은 Apple의 공증을 받지 않았기 때문에 처음 열 때 macOS가 차단합니다.
+CHA Cursor은 Apple의 공증을 받지 않았기 때문에 처음 열 때 macOS가 차단합니다.
 
-1. "Apple은 AniOnMac을 확인할 수 없습니다"라는 메시지가 나오면 **완료**를 클릭합니다(휴지통으로 옮기지 마세요).
+1. "Apple은 CHA Cursor을 확인할 수 없습니다"라는 메시지가 나오면 **완료**를 클릭합니다(휴지통으로 옮기지 마세요).
 2. **시스템 설정 → 개인정보 보호 및 보안**을 열고 **보안** 항목까지 스크롤합니다.
-3. "Mac을 보호하기 위해 AniOnMac이 차단되었습니다" 옆의 **그래도 열기**를 클릭합니다.
+3. "Mac을 보호하기 위해 CHA Cursor이 차단되었습니다" 옆의 **그래도 열기**를 클릭합니다.
 4. 암호나 Touch ID로 확인한 뒤, 이어서 나오는 대화상자에서 **그래도 열기**를 클릭합니다.
 
 그다음부터는 정상적으로 열립니다. Apple 안내: [확인되지 않은 개발자의 Mac 앱 열기](https://support.apple.com/ko-kr/102445)
 
 > [!TIP]
 > "**손상되었기 때문에 열 수 없습니다**"라고 나오면 내려받은 파일이 아직 격리 상태입니다. 터미널에서 다음을 실행한 뒤 다시 여세요.
-> `xattr -dr com.apple.quarantine /Applications/AniOnMac.app`
+> `xattr -dr com.apple.quarantine "/Applications/CHA Cursor.app"`
 
-업데이트할 때는 AniOnMac을 종료하고 **응용 프로그램**에 있는 이전 버전을 새 버전으로 바꾸면 됩니다. 테마는 그대로 유지됩니다. ZIP 버전(`AniOnMac-macOS-universal.zip`)도 있습니다. 압축을 풀어 `AniOnMac.app`을 **응용 프로그램**으로 옮긴 뒤 같은 단계를 따르세요.
+업데이트할 때는 CHA Cursor을 종료하고 **응용 프로그램**에 있는 이전 버전을 새 버전으로 바꾸면 됩니다. 테마는 그대로 유지됩니다. ZIP 버전(`CHA-Cursor-macOS-universal.zip`)도 있습니다. 압축을 풀어 `CHA Cursor.app`을 **응용 프로그램**으로 옮긴 뒤 같은 단계를 따르세요.
 
 ## 빠른 시작
 
@@ -123,7 +125,7 @@ AniOnMac은 Apple의 공증을 받지 않았기 때문에 처음 열 때 macOS�
 
 ```sh
 xcode-select --install          # Command Line Tools가 없을 때
-sh development/build.sh         # AniOnMac.app 빌드(arm64 + x86_64)
+sh development/build.sh         # CHA Cursor.app 빌드(arm64 + x86_64)
 sh development/test.sh          # 변환, 커서, 앱 상태 테스트
 sh development/package.sh       # 릴리스용 ZIP 만들기
 ```
@@ -158,7 +160,7 @@ sh development/package.sh       # 릴리스용 ZIP 만들기
 ## 프로젝트 구조
 
 ```text
-AniOnMac/
+CHA-Cursor/
 ├── README.md / README.tw.md / README.ja.md / README.ko.md
 ├── docs/images/               # README에서 쓰는 이미지
 └── development/
@@ -178,10 +180,16 @@ AniOnMac/
 
 언어를 추가하려면 `languageName` 항목이 있는 `development/resources/<언어 코드>.json`을 넣기만 하면 앱이 자동으로 목록에 표시합니다.
 
+## 문제 신고
+
+문제나 제안이 있으면 [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues)에 이슈를 남겨 주세요. macOS 버전, Mac 종류(Apple Silicon 또는 Intel), 재현 단계, 가능하면 스크린샷이나 커서 파일을 함께 올려 주시면 원인을 더 빨리 찾을 수 있습니다. 메뉴 막대의 **도움말 → 문제 신고**나 **정보** 창에서도 열 수 있습니다.
+
 ---
 
 <div align="center">
 
 제작 **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
+
+**布丁老師YC**가 계속 유지 관리하고 있습니다 · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

@@ -1,8 +1,8 @@
-# Purin Pointer 操作手冊
+# CHA Cursor 操作手冊
 
 [English](user-guide.md) · **繁體中文** · [日本語](user-guide.ja.md) · [한국어](user-guide.ko.md)
 
-本手冊涵蓋 Purin Pointer 1.0 的所有功能，從第一次開啟到疑難排解。文中以**粗體**標示的按鈕名稱，都和程式畫面上的文字完全相同。
+本手冊涵蓋 CHA Cursor 1.0 的所有功能，從第一次開啟到疑難排解。文中以**粗體**標示的按鈕名稱，都和程式畫面上的文字完全相同。
 
 ## 目錄
 
@@ -25,17 +25,17 @@
 
 ## 1. 安裝與首次啟動
 
-1. 到 [Releases](https://github.com/Yucheng0208/Purin-Pointer/releases/latest) 下載：
-   - `PurinPointer-win-x64.zip`：大多數 Windows 電腦（Intel／AMD）
-   - `PurinPointer-win-arm64.zip`：ARM 筆電（例如 Snapdragon）
+1. 到 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases/latest) 下載：
+   - `CHA-Cursor-win-x64.zip`：大多數 Windows 電腦（Intel／AMD）
+   - `CHA-Cursor-win-arm64.zip`：ARM 筆電（例如 Snapdragon）
 2. 把 ZIP 解壓縮到任何地方，例如「文件」資料夾。
-3. 按兩下 `PurinPointer.exe`。不需要安裝，.NET 也已經內建。
+3. 按兩下 `CHA-Cursor.exe`。不需要安裝，.NET 也已經內建。
 
 **如果 Windows 顯示「Windows 已保護您的電腦」**，請按「**其他資訊**」，再按「**仍要執行**」。也可以在解壓縮前，對 ZIP 按右鍵 →「**內容**」→ 勾選「**解除封鎖**」。
 
 **如果 Windows 說程式已被封鎖，而且沒有「仍要執行」可以按**，代表「智慧型應用程式控制」是開啟的。發佈版本沒有程式碼簽章，在這個模式下會被 Windows 11 直接封鎖。這時請改從原始碼建置（見[工程說明](engineering.tw.md#build-and-run)）。
 
-Purin Pointer 從不要求系統管理員權限，只會修改你自己這個使用者的指標設定。
+CHA Cursor 從不要求系統管理員權限，只會修改你自己這個使用者的指標設定。
 
 第一次開啟時，程式會使用系統語言，並建立一個空白主題。
 
@@ -186,7 +186,7 @@ Purin Pointer 從不要求系統管理員權限，只會修改你自己這個使
 - 拖曳滑桿（32 到 256 px，每格 16）。放開滑桿後立即生效。
 - 「**重設為 32 px**」會回到 Windows 預設大小。
 
-這個大小會套用到所有指標和所有程式，不只是目前的主題。Purin Pointer 會以指標大小的兩倍產生套用用的游標檔，在高 DPI 螢幕上也能保持清晰。
+這個大小會套用到所有指標和所有程式，不只是目前的主題。CHA Cursor 會以指標大小的兩倍產生套用用的游標檔，在高 DPI 螢幕上也能保持清晰。
 
 ## 11. 套用復原與恢復
 
@@ -222,7 +222,7 @@ Purin Pointer 從不要求系統管理員權限，只會修改你自己這個使
 | `native-reset-recovery.json` | 上次「恢復 Windows 原生外觀」之前的指標設定 |
 | `error.log` | 非預期錯誤的詳細資訊，回報問題時使用 |
 
-**移除程式**：先按「**恢復 Windows 原生外觀**」（否則 Windows 會一直指向即將被刪除的檔案），關閉程式，再刪除 `PurinPointer.exe` 和上面的資料夾。
+**移除程式**：先按「**恢復 Windows 原生外觀**」（否則 Windows 會一直指向即將被刪除的檔案），關閉程式，再刪除 `CHA-Cursor.exe` 和上面的資料夾。
 
 ## 14. 疑難排解
 
@@ -242,7 +242,7 @@ Purin Pointer 從不要求系統管理員權限，只會修改你自己這個使
 可能是其他程式或 Windows 設定改了它。在這裡重新設定即可，兩邊用的是同一個設定。
 
 **出現「無法完成操作」。**
-訊息裡會說明原因。如果提到 `error.log`，回報問題到 [GitHub Issues](https://github.com/Yucheng0208/Purin-Pointer/issues) 時請附上這個檔案。
+訊息裡會說明原因。如果提到 `error.log`，回報問題到 [GitHub Issues](https://github.com/Yucheng0208/CHA-Cursor/issues) 時請附上這個檔案。
 
 **想要全部重來。**
 關閉程式並刪除 `library.json`（所有主題都會被刪除）。下次開啟時會建立一份新的。
