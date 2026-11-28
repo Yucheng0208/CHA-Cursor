@@ -27,8 +27,14 @@ public static class CursorSystem
     const string SchemesKey = @"Control Panel\Cursors\Schemes";
     public const string SchemeName = "CHA Cursor";
 
-    public static string DataDir { get; } =
+    /// <summary>
+    /// The data folder. It keeps the name of the earlier Purin Pointer edition so existing themes and
+    /// applied cursors keep working. The screenshot mode points it at a throwaway folder instead.
+    /// </summary>
+    public static string DataDir { get; private set; } =
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "PurinPointer");
+
+    public static void UseDataDir(string folder) => DataDir = folder;
     public static string CursorDir => Path.Combine(DataDir, "cursors");
     public static string BackupDir => Path.Combine(DataDir, "backups");
     /// <summary>Pointer settings from just before the last "Restore Windows appearance".</summary>

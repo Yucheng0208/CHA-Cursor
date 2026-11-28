@@ -146,12 +146,12 @@
   "styleHint.pixel": "굵은 격자로 그려 픽셀 하나하나가 보입니다",
   "styleHint.jagged": "안쪽은 부드럽고 테두리는 옛날 커서처럼 계단 모양입니다",
   "aboutOrigin": "lx3211의 AniOnMac 원본을 바탕으로 새 기능을 더하고 이름을 CHA Cursor로 바꾼 새 버전입니다",
-  "maintainerLine": "布丁老師YC가 계속 유지 관리하고 있습니다",
+  "maintainerLine": "布丁老師(YC)가 계속 유지 관리하고 있습니다",
   "reportIssue": "문제 신고",
   "reportIssueHint": "문제나 제안이 있으면 GitHub Issues에 알려 주세요",
   "settings": "설정",
   "tab.general": "설정",
-  "tab.colors": "색상",
+  "tab.colors": "앱 테마",
   "tab.about": "정보",
   "tab.report": "문제 신고",
   "colorsHint": "앱 아이콘과 강조 색을 고릅니다",
@@ -169,5 +169,6 @@
   "done": "완료",
   "openIssues": "GitHub에서 신고하기",
   "reportTips": "사용 중인 Windows 버전과 x64 또는 ARM 빌드 여부\n어떤 단계를 거쳤는지, 기대한 결과와 실제 결과\n스크린샷, 또는 문제가 있는 커서 파일이나 이미지",
-  "iconColorHint": "실행 중에는 제목 표시줄과 작업 표시줄 아이콘이 바뀝니다. 파일 탐색기의 exe 아이콘은 기본 그대로입니다"
+  "iconColorHint": "실행 중에는 제목 표시줄과 작업 표시줄 아이콘이 바뀝니다. 파일 탐색기의 exe 아이콘은 기본 그대로입니다",
+  "imageCodecMissing": "{0}을(를) 읽을 수 없습니다\nWindows에 이 형식의 디코더가 없을 수 있습니다. HEIC/HEIF, AVIF, JPEG XL은 Microsoft Store의 무료 이미지 확장으로 지원됩니다"
 }

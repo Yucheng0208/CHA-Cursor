@@ -476,7 +476,16 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
     /// Milliseconds per frame when building an animation from still images.
     @Published var frameInterval = 100
     static let frameIntervals = [50, 83, 100, 150, 200, 300, 500]
-    static let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "tif", "tiff", "heic", "webp", "bmp", "gif"]
+    /// Common image formats (all decoded by ImageIO). Anything else macOS itself treats as an image is accepted too.
+    static let imageExtensions: Set<String> = [
+        "png", "apng", "jpg", "jpeg", "jpe", "jfif", "gif", "bmp", "dib", "tif", "tiff", "webp",
+        "heic", "heif", "avif", "jxl", "ico", "icns", "tga", "psd", "jp2", "j2k", "jpf", "jpx", "exr", "hdr",
+    ]
+    static func isImage(_ url: URL) -> Bool {
+        let ext = url.pathExtension.lowercased()
+        if ext == "ani" || ext.isEmpty { return false }
+        return imageExtensions.contains(ext) || (UTType(filenameExtension: ext)?.conforms(to: .image) ?? false)
+    }
 
     /// Ordered image frames from files or folders, in Finder order (1, 2, … 10).
     static func imageFrames(_ urls: [URL]) -> [URL] {
@@ -485,8 +494,8 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
             var isFolder: ObjCBool = false
             if FileManager.default.fileExists(atPath: url.path, isDirectory: &isFolder), isFolder.boolValue {
                 let items = (try? FileManager.default.contentsOfDirectory(at: url, includingPropertiesForKeys: nil, options: .skipsHiddenFiles)) ?? []
-                found += items.filter { imageExtensions.contains($0.pathExtension.lowercased()) }
-            } else if imageExtensions.contains(url.pathExtension.lowercased()) {
+                found += items.filter(isImage)
+            } else if isImage(url) {
                 found.append(url)
             }
         }

@@ -58,9 +58,19 @@
           </StackPanel>
           <!-- WrapPanel so longer translations (e.g. Japanese) move to a second line instead of being cut off. -->
           <WrapPanel>
-            <Button x:Name="AboutButton" Style="{StaticResource LinkButton}" Click="OnAbout"><TextBlock x:Name="AboutText" FontSize="11" Foreground="{DynamicResource Accent}" /></Button>
+            <Button x:Name="AboutButton" Style="{StaticResource LinkButton}" Click="OnAbout">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE946;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+                <TextBlock x:Name="AboutText" FontSize="11" Foreground="{DynamicResource Accent}" Margin="4,0,0,0" />
+              </StackPanel>
+            </Button>
             <TextBlock Text=" · " FontSize="11" Foreground="{DynamicResource Muted}" />
-            <Button Style="{StaticResource LinkButton}" Click="OnGitHub"><TextBlock Text="GitHub" FontSize="11" Foreground="{DynamicResource Accent}" /></Button>
+            <Button Style="{StaticResource LinkButton}" Click="OnGitHub">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE71B;" FontFamily="{StaticResource IconFont}" FontSize="10" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+                <TextBlock Text="GitHub" FontSize="11" Foreground="{DynamicResource Accent}" Margin="4,0,0,0" />
+              </StackPanel>
+            </Button>
             <TextBlock Text=" · " FontSize="11" Foreground="{DynamicResource Muted}" />
             <Button x:Name="UpdateButton" Style="{StaticResource LinkButton}" Click="OnCheckUpdates">
               <StackPanel Orientation="Horizontal">
@@ -98,7 +108,10 @@
               </StackPanel>
             </Button>
             <Button x:Name="SettingsButton" Style="{StaticResource MenuButton}" Click="OnSettings" Margin="6,0,0,0">
-              <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+                <TextBlock x:Name="SettingsText" Margin="6,0,2,0" VerticalAlignment="Center" />
+              </StackPanel>
             </Button>
             <Button x:Name="LanguageButton" Style="{StaticResource MenuButton}" Click="OnOpenMenu" Margin="6,0,0,0">
               <StackPanel Orientation="Horizontal">

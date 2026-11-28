@@ -56,7 +56,11 @@ public partial class MainWindow : Window
 
         _studio.Load();
         Refresh();
-        Loaded += (_, _) => PlaySplash();
+        Loaded += (_, _) =>
+        {
+            if (ScreenshotFolder is { } folder) _ = RunScreenshotTour(folder);
+            else PlaySplash();
+        };
     }
 
     /// <summary>Turns one splash letter the accent colour for a moment.</summary>
@@ -292,6 +296,7 @@ public partial class MainWindow : Window
         AppearanceText.Text = T("appearance_" + _studio.Library.Appearance);
         ColorsText.Text = T("tab.colors");
         ColorsButton.ToolTip = T("colorsHint");
+        SettingsText.Text = T("tab.general");
         SettingsButton.ToolTip = T("settings");
         AppearanceButton.ToolTip = T("appearance");
         LanguageText.Text = _studio.Library.Language == "system" ? T("languageSystem") : T("languageName");

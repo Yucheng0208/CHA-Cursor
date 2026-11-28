@@ -146,12 +146,12 @@
   "styleHint.pixel": "粗いマス目で描くので、ドットが見えます",
   "styleHint.jagged": "中はなめらかですが、輪郭は昔のカーソルのようなギザギザになります",
   "aboutOrigin": "lx3211 によるオリジナル版 AniOnMac をもとに、新機能を加えて CHA Cursor に改名した新しいバージョンです",
-  "maintainerLine": "布丁老師YC がメンテナンスを続けています",
+  "maintainerLine": "布丁老師(YC) がメンテナンスを続けています",
   "reportIssue": "不具合の報告",
   "reportIssueHint": "不具合やご要望は GitHub Issues でお知らせください",
   "settings": "設定",
   "tab.general": "設定",
-  "tab.colors": "カラー",
+  "tab.colors": "アプリのテーマ",
   "tab.about": "情報",
   "tab.report": "不具合の報告",
   "colorsHint": "アプリのアイコンとアクセントの色を選びます",
@@ -169,5 +169,6 @@
   "done": "完了",
   "openIssues": "GitHub で報告する",
   "reportTips": "Windows のバージョンと、x64 版か ARM 版か\n行った操作、期待した結果、実際の結果\nスクリーンショット、または問題のあるカーソルファイルや画像",
-  "iconColorHint": "実行中のタイトルバーとタスクバーのアイコンが変わります。エクスプローラーの exe のアイコンは標準のままです"
+  "iconColorHint": "実行中のタイトルバーとタスクバーのアイコンが変わります。エクスプローラーの exe のアイコンは標準のままです",
+  "imageCodecMissing": "{0} を読み込めません\nWindows にこの形式のデコーダーがない可能性があります。HEIC／HEIF、AVIF、JPEG XL は Microsoft Store の無料の画像拡張機能で対応できます"
 }

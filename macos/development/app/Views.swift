@@ -214,9 +214,9 @@ struct ContentView: View {
                 Label(studio.t("autoSave"), systemImage: "checkmark.circle").modifier(SecondaryCopy())
                     .help(studio.t("copyHint").replacingOccurrences(of: "\n", with: "，"))
                 HStack(spacing: 6) {
-                    Button(studio.t("aboutShort")) { showSettings(studio, tab: "about") }.buttonStyle(.link)
+                    Button { showSettings(studio, tab: "about") } label: { Label(studio.t("aboutShort"), systemImage: "info.circle") }.buttonStyle(.link)
                     Text("·").foregroundStyle(.secondary)
-                    Link(destination: projectURL) { Text("GitHub") }.help(studio.t("projectPage") + " · " + projectURL.absoluteString)
+                    Link(destination: projectURL) { Label("GitHub", systemImage: "link") }.help(studio.t("projectPage") + " · " + projectURL.absoluteString)
                     Text("·").foregroundStyle(.secondary)
                     Button { studio.checkForUpdates() } label: {
                         Label(studio.t("checkUpdates"), systemImage: "arrow.triangle.2.circlepath")
@@ -269,10 +269,11 @@ struct ContentView: View {
                 Text(studio.t("subtitle")).font(.callout).foregroundStyle(.secondary)
             }
             HStack(spacing: 8) {
+                // Same look as the appearance and language menus next to them: accent-coloured, borderless.
                 Button { showSettings(studio, tab: "colors") } label: { Label(studio.t("tab.colors"), systemImage: "paintpalette") }
-                    .buttonStyle(.borderless).help(studio.t("colorsHint"))
-                Button { showSettings(studio, tab: "general") } label: { Image(systemName: "gearshape") }
-                    .buttonStyle(.borderless).help(studio.t("tab.general"))
+                    .buttonStyle(.borderless).foregroundStyle(accent).help(studio.t("colorsHint"))
+                Button { showSettings(studio, tab: "general") } label: { Label(studio.t("tab.general"), systemImage: "gearshape") }
+                    .buttonStyle(.borderless).foregroundStyle(accent).help(studio.t("tab.general"))
                 Menu {
                     Picker(studio.t("appearance"), selection: Binding(get: { studio.library.appearance }, set: { studio.setAppearance($0) })) {
                         ForEach(appearanceModes, id: \.self) { mode in Text(studio.t("appearance_" + mode)).tag(mode) }
@@ -638,7 +639,13 @@ struct SettingsView: View {
     }
 }
 
+/// Closing the main window ends the app (as on Windows), instead of leaving it running without a window.
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+
 @main struct CursorApp: App {
+    @NSApplicationDelegateAdaptor(AppDelegate.self) var delegate
     @StateObject var studio = Studio()
     var body: some Scene {
         Window(appName, id: "main") { ContentView(studio: studio) }.defaultSize(width: 1160, height: 900)

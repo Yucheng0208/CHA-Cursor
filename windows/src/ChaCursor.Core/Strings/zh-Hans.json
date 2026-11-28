@@ -146,12 +146,12 @@
   "styleHint.pixel": "用较粗的格子画，看得到一格一格的方块",
   "styleHint.jagged": "内部平滑，边缘不做半透明过渡，像旧式指针的硬边",
   "aboutOrigin": "以 lx3211 的 AniOnMac 原版为基础，加入新功能并改名为 CHA Cursor 的新版本",
-  "maintainerLine": "由布丁老師YC持续维护中",
+  "maintainerLine": "由布丁老師(YC)持续维护中",
   "reportIssue": "问题反馈",
   "reportIssueHint": "遇到问题或有建议，欢迎到 GitHub Issues 告诉我们",
   "settings": "设置",
   "tab.general": "设置",
-  "tab.colors": "配色",
+  "tab.colors": "布景主题",
   "tab.about": "关于",
   "tab.report": "问题反馈",
   "colorsHint": "选择 App 图标和强调色的颜色",
@@ -169,5 +169,6 @@
   "done": "完成",
   "openIssues": "到 GitHub 反馈问题",
   "reportTips": "你使用的 Windows 版本，以及是 x64 还是 ARM 版\n做了哪些步骤、预期和实际的结果\n截图，或有问题的光标文件、图片",
-  "iconColorHint": "运行时会换掉标题栏和任务栏上的图标；资源管理器里的 exe 图标保持默认"
+  "iconColorHint": "运行时会换掉标题栏和任务栏上的图标；资源管理器里的 exe 图标保持默认",
+  "imageCodecMissing": "无法读取 {0}\nWindows 可能没有这种格式的解码器；HEIC／HEIF、AVIF、JPEG XL 可以到 Microsoft Store 免费安装对应的图像扩展"
 }

@@ -9,7 +9,13 @@ namespace ChaCursor;
 /// WIC codec Windows has installed, e.g. WebP or HEIC).</summary>
 public static class ImageLoader
 {
-    public static readonly string[] ImageExtensions = [".png", ".jpg", ".jpeg", ".bmp", ".gif", ".tif", ".tiff", ".webp", ".heic"];
+    /// <summary>
+    /// Common image formats. PNG, JPEG, BMP, GIF, TIFF and JPEG XR are built into Windows; WebP, HEIF/HEIC,
+    /// AVIF and JPEG XL use the free codecs from the Microsoft Store (WebP is included in Windows 11).
+    /// </summary>
+    public static readonly string[] ImageExtensions =
+        [".png", ".apng", ".jpg", ".jpeg", ".jpe", ".jfif", ".bmp", ".dib", ".gif", ".tif", ".tiff", ".webp",
+         ".heic", ".heif", ".avif", ".jxl", ".jxr", ".wdp", ".hdp", ".dds"];
     public static readonly string[] CursorExtensions = [".ani", ".cur", ".ico"];
 
     public static string DialogFilter(string label) =>
@@ -39,7 +45,8 @@ public static class ImageLoader
     {
         if (files.Count == 1 && Path.GetExtension(files[0]).Equals(".gif", StringComparison.OrdinalIgnoreCase))
             return LoadGif(File.ReadAllBytes(files[0]));
-        return files.Select(f => new CursorFrame(Decode(File.ReadAllBytes(f)) ?? throw new InvalidDataException(Path.GetFileName(f)), intervalMs)).ToList();
+        return files.Select(f => new CursorFrame(Decode(File.ReadAllBytes(f))
+            ?? throw new InvalidDataException(Loc.Instance.Format("imageCodecMissing", Path.GetFileName(f))), intervalMs)).ToList();
     }
 
     /// <summary>Decodes the first frame of any image WPF understands into straight-alpha BGRA.</summary>

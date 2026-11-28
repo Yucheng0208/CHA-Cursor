@@ -7,6 +7,21 @@ namespace ChaCursor;
 
 public partial class App : Application
 {
+    /// <summary>
+    /// <c>CHA-Cursor.exe --screenshots &lt;folder&gt;</c> captures the documentation screenshots in every
+    /// language with demo data in a temporary folder, then exits. It never applies cursors.
+    /// </summary>
+    protected override void OnStartup(StartupEventArgs e)
+    {
+        int i = Array.FindIndex(e.Args, a => a.Equals("--screenshots", StringComparison.OrdinalIgnoreCase));
+        if (i >= 0)
+        {
+            ChaCursor.MainWindow.ScreenshotFolder = Path.GetFullPath(i + 1 < e.Args.Length ? e.Args[i + 1] : "screenshots");
+            CursorSystem.UseDataDir(Path.Combine(Path.GetTempPath(), "CHA-Cursor-screenshots-" + Guid.NewGuid().ToString("N")));
+        }
+        base.OnStartup(e);
+    }
+
     protected override void OnExit(ExitEventArgs e)
     {
         ThemeManager.StopListening();

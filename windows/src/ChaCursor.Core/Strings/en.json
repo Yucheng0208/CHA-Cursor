@@ -146,12 +146,12 @@
   "styleHint.pixel": "Drawn on a coarse grid, so the square pixels show",
   "styleHint.jagged": "Smooth inside, but hard stepped edges like classic pointers",
   "aboutOrigin": "A new edition of the original AniOnMac by lx3211, with new features and renamed CHA Cursor",
-  "maintainerLine": "Actively maintained by 布丁老師YC",
+  "maintainerLine": "Actively maintained by 布丁老師(YC)",
   "reportIssue": "Report a problem",
   "reportIssueHint": "Found a bug or have an idea? Tell us on GitHub Issues",
   "settings": "Settings",
   "tab.general": "Settings",
-  "tab.colors": "Colours",
+  "tab.colors": "App theme",
   "tab.about": "About",
   "tab.report": "Report",
   "colorsHint": "Pick the colours of the app icon and the accent",
@@ -169,5 +169,6 @@
   "done": "Done",
   "openIssues": "Report on GitHub",
   "reportTips": "Your Windows version, and whether you use the x64 or ARM build\nWhat you did, what you expected and what happened\nA screenshot, or the cursor file or image that has the problem",
-  "iconColorHint": "Changes the title bar and taskbar icon while the app runs; File Explorer keeps the default exe icon"
+  "iconColorHint": "Changes the title bar and taskbar icon while the app runs; File Explorer keeps the default exe icon",
+  "imageCodecMissing": "Can't read {0}\nWindows may not have a decoder for this format; HEIC/HEIF, AVIF and JPEG XL decoders are free image extensions in the Microsoft Store"
 }
