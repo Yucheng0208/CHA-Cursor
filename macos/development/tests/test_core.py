@@ -147,14 +147,17 @@ class NativeTests(unittest.TestCase):
         en = json.loads((resources / 'en.json').read_text())
         self.assertEqual(set(zh), set(en))
         self.assertTrue(all('。' not in value for value in zh.values()))
+        hans = json.loads((resources / 'zh-Hans.json').read_text())
+        self.assertTrue(all('。' not in value for value in hans.values()))
         names = {}
         for path in resources.glob('*.json'):
             table = json.loads(path.read_text())
             self.assertEqual(set(table), set(en), path.name)
             self.assertTrue(table['languageName'], path.name)
             names[path.stem] = table['languageName']
-        self.assertTrue({'zh-Hant', 'en', 'ja', 'ko'} <= set(names))
+        self.assertTrue({'zh-Hant', 'zh-Hans', 'en', 'ja', 'ko'} <= set(names))
         self.assertEqual(names['zh-Hant'], '繁體中文（臺灣）')
+        self.assertEqual(names['zh-Hans'], '简体中文')
 
     def test_native_defaults_are_not_custom_backup(self):
         output = self.path / 'native.cape'
