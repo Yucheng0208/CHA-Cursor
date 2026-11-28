@@ -6,7 +6,7 @@ using ChaCursor.Core;
 namespace ChaCursor;
 
 /// <summary>
-/// App state and actions, ported from AniOnMac's <c>Studio</c>: the theme library, the selected
+/// App state and actions, ported from the Mac edition's <c>Studio</c>: the theme library, the selected
 /// mode, importing, background removal, hotspot, apply / undo / restore Windows appearance.
 /// The window listens to <see cref="Changed"/> and redraws.
 /// </summary>
@@ -73,7 +73,9 @@ public sealed class Studio
                 Persist();
             }
             ApplyLanguage(Library.Language);
+            ThemeManager.SetAccent(Rgb.Parse(Library.AccentColor));
             ThemeManager.Apply(Library.Appearance);
+            ThemeManager.SetIcon(Rgb.Parse(Library.IconColor) ?? Palette.DefaultIcon);
             Ready = true;
             SetStatus("ready");
         }
@@ -181,6 +183,22 @@ public sealed class Studio
     {
         Library.Appearance = Library.AppearanceModes.Contains(mode) ? mode : "system";
         ThemeManager.Apply(Library.Appearance);
+        Save();
+    }
+
+    /// <summary>The app icon's plate colour; applied to every open window at once.</summary>
+    public void SetIconColor(Rgb color)
+    {
+        Library.IconColor = color.Hex;
+        ThemeManager.SetIcon(color);
+        Save();
+    }
+
+    /// <summary>The accent colour; null returns to the built-in pudding palette.</summary>
+    public void SetAccentColor(Rgb? color)
+    {
+        Library.AccentColor = color?.Hex ?? "";
+        ThemeManager.SetAccent(color);
         Save();
     }
 
@@ -394,7 +412,7 @@ public sealed class Studio
         }, failureStatus: "applyFailed");
     }
 
-    /// <summary>AniOnMac's "Undo last change": puts Windows back as it was before this theme was
+    /// <summary>The Mac edition's "Undo last change": puts Windows back as it was before this theme was
     /// applied (if it was), and the theme back to before its last edit.</summary>
     public void Restore()
     {

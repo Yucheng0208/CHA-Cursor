@@ -79,7 +79,7 @@ public static class CursorSystem
 
     /// <summary>
     /// Writes the given pointers (role → file path) and leaves every other pointer as it is,
-    /// like AniOnMac's "only the filled modes are applied".
+    /// like the Mac edition's "only the filled modes are applied".
     /// </summary>
     public static void ApplyRoles(IReadOnlyDictionary<CursorRole, string> changes)
     {

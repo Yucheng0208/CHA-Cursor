@@ -15,11 +15,115 @@ func adaptive(_ light: (Double, Double, Double), _ dark: (Double, Double, Double
 // Dark palette: pudding-inspired — chocolate browns with custard yellow,
 // caramel highlights and cream text.
 let cream = adaptive((0.99, 0.97, 0.93), (0.14, 0.10, 0.07))          // sidebar, drop zone
-let accent = adaptive((0.74, 0.39, 0.13), (0.98, 0.84, 0.42))         // custard yellow
-let accentPressed = adaptive((0.65, 0.29, 0.08), (0.90, 0.72, 0.28))
-let onAccent = adaptive((1, 1, 1), (0.24, 0.15, 0.09))                // text on primary buttons
-let apricot = adaptive((1, 0.87, 0.67), (0.42, 0.28, 0.16))           // caramel selection / hover
-let apricotPressed = adaptive((0.96, 0.68, 0.39), (0.54, 0.36, 0.20))
+// Accent colours follow the user's picked colour when there is one (see Palette).
+let accent = accentAdaptive((0.74, 0.39, 0.13), (0.98, 0.84, 0.42)) { $0.main }         // custard yellow
+let accentPressed = accentAdaptive((0.65, 0.29, 0.08), (0.90, 0.72, 0.28)) { $0.pressed }
+let onAccent = accentAdaptive((1, 1, 1), (0.24, 0.15, 0.09)) { $0.onMain }              // text on primary buttons
+let apricot = accentAdaptive((1, 0.87, 0.67), (0.42, 0.28, 0.16)) { $0.soft }           // caramel selection / hover
+let apricotPressed = accentAdaptive((0.96, 0.68, 0.39), (0.54, 0.36, 0.20)) { $0.softPressed }
+
+/// The accent colour the user picked (nil = the built-in pudding palette).
+var pickedAccent: Rgb? = nil
+func accentAdaptive(_ light: (Double, Double, Double), _ dark: (Double, Double, Double), _ part: @escaping (Palette.Accent) -> Rgb) -> Color {
+    Color(nsColor: NSColor(name: nil) { appearance in
+        let isDark = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+        if let picked = pickedAccent { return part(Palette.derive(picked, dark: isDark)).nsColor }
+        let c = isDark ? dark : light
+        return NSColor(srgbRed: c.0, green: c.1, blue: c.2, alpha: 1)
+    })
+}
+
+/// An sRGB colour, 0–255 per channel.
+struct Rgb: Equatable {
+    var r: Int, g: Int, b: Int
+    var hex: String { String(format: "#%02X%02X%02X", r, g, b) }
+    var nsColor: NSColor { NSColor(srgbRed: Double(r) / 255, green: Double(g) / 255, blue: Double(b) / 255, alpha: 1) }
+    var color: Color { Color(nsColor: nsColor) }
+    init(_ r: Int, _ g: Int, _ b: Int) { self.r = r; self.g = g; self.b = b }
+    init?(hex: String?) {
+        var s = (hex ?? "").trimmingCharacters(in: .whitespaces)
+        if s.hasPrefix("#") { s.removeFirst() }
+        if s.count == 3 { s = s.map { "\($0)\($0)" }.joined() }
+        guard s.count == 6, let v = Int(s, radix: 16) else { return nil }
+        self.init(v >> 16 & 255, v >> 8 & 255, v & 255)
+    }
+    init?(_ color: NSColor) {
+        guard let c = color.usingColorSpace(.sRGB) else { return nil }
+        self.init(Int((c.redComponent * 255).rounded()), Int((c.greenComponent * 255).rounded()), Int((c.blueComponent * 255).rounded()))
+    }
+    /// WCAG relative luminance.
+    var luminance: Double {
+        func lin(_ c: Int) -> Double { let x = Double(c) / 255; return x <= 0.04045 ? x / 12.92 : pow((x + 0.055) / 1.055, 2.4) }
+        return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b)
+    }
+    static func contrast(_ a: Rgb, _ b: Rgb) -> Double { (max(a.luminance, b.luminance) + 0.05) / (min(a.luminance, b.luminance) + 0.05) }
+    var hsl: (h: Double, s: Double, l: Double) {
+        let rr = Double(r) / 255, gg = Double(g) / 255, bb = Double(b) / 255
+        let mx = max(rr, gg, bb), mn = min(rr, gg, bb), l = (mx + mn) / 2, d = mx - mn
+        if d < 1e-9 { return (0, 0, l) }
+        let s = d / (1 - abs(2 * l - 1))
+        var h = mx == rr ? (gg - bb) / d : mx == gg ? (bb - rr) / d + 2 : (rr - gg) / d + 4
+        h = (h * 60).truncatingRemainder(dividingBy: 360); if h < 0 { h += 360 }
+        return (h, s, l)
+    }
+    static func hsl(_ h: Double, _ s: Double, _ l: Double) -> Rgb {
+        let s = min(1, max(0, s)), l = min(1, max(0, l))
+        let c = (1 - abs(2 * l - 1)) * s, x = c * (1 - abs((h / 60).truncatingRemainder(dividingBy: 2) - 1)), m = l - c / 2
+        let (r, g, b): (Double, Double, Double) = h < 60 ? (c, x, 0) : h < 120 ? (x, c, 0) : h < 180 ? (0, c, x) : h < 240 ? (0, x, c) : h < 300 ? (x, 0, c) : (c, 0, x)
+        func v(_ t: Double) -> Int { Int((min(1, max(0, t)) * 255).rounded()) }
+        return Rgb(v(r + m), v(g + m), v(b + m))
+    }
+}
+
+/// The colours users can pick for the app icon's plate and the accent colour, and how a light /
+/// dark accent palette is derived from one picked colour so text stays readable. The Windows
+/// edition (windows/src/ChaCursor.Core/Palette.cs) uses the same presets and rules.
+enum Palette {
+    static let presets: [(id: String, color: Rgb)] = [
+        ("custard", Rgb(0xFA, 0xD6, 0x6B)), ("honey", Rgb(0xF7, 0xC8, 0x73)), ("apricot", Rgb(0xF5, 0xB9, 0x7A)),
+        ("caramel", Rgb(0xE3, 0x9A, 0x55)), ("strawberry", Rgb(0xF9, 0xC6, 0xC9)), ("cream", Rgb(0xFC, 0xF8, 0xED)),
+    ]
+    static let defaultIcon = Rgb(0xFC, 0xF8, 0xED)
+    struct Accent { var main, pressed, onMain, soft, softPressed: Rgb }
+    static let white = Rgb(255, 255, 255), darkCanvas = Rgb(0x2E, 0x21, 0x17), darkText = Rgb(0x3D, 0x26, 0x17)
+    private static var cache: [String: Accent] = [:]
+    /// Light mode deepens the colour until it reads as text on white (4.5:1); dark mode brightens it
+    /// until it stands out on the chocolate background (7:1).
+    static func derive(_ picked: Rgb, dark: Bool) -> Accent {
+        let key = picked.hex + (dark ? "d" : "l")
+        if let hit = cache[key] { return hit }
+        let (h, s, l) = picked.hsl
+        let result: Accent
+        if dark {
+            var ld = l, main = Rgb.hsl(h, s, ld)
+            while Rgb.contrast(main, darkCanvas) < 7 && ld < 0.95 { ld += 0.01; main = Rgb.hsl(h, s, ld) }
+            result = Accent(main: main, pressed: Rgb.hsl(h, s, max(0, ld - 0.10)), onMain: darkText,
+                            soft: Rgb.hsl(h, s * 0.45, 0.30), softPressed: Rgb.hsl(h, s * 0.45, 0.38))
+        } else {
+            let sl = max(s, 0.45)
+            var ll = l, main = Rgb.hsl(h, sl, ll)
+            while Rgb.contrast(main, white) < 4.5 && ll > 0.05 { ll -= 0.01; main = Rgb.hsl(h, sl, ll) }
+            result = Accent(main: main, pressed: Rgb.hsl(h, sl, max(0, ll - 0.07)), onMain: white,
+                            soft: Rgb.hsl(h, max(s, 0.6), 0.86), softPressed: Rgb.hsl(h, max(s, 0.6), 0.70))
+        }
+        cache[key] = result
+        return result
+    }
+}
+
+/// The app icon: the Purin face on a rounded plate of the user's colour (same layout as MakeIcon.swift).
+func appIcon(_ plate: Rgb) -> NSImage {
+    NSImage(size: NSSize(width: 1024, height: 1024), flipped: false) { _ in
+        let side = 824.0, inset = (1024 - side) / 2
+        plate.nsColor.setFill()
+        NSBezierPath(roundedRect: NSRect(x: inset, y: inset, width: side, height: side), xRadius: side * 0.225, yRadius: side * 0.225).fill()
+        let logo = Bundle.main.image(forResource: "logo") ?? NSImage()
+        let ratio = min(side * 0.78 / max(1, logo.size.width), side * 0.78 / max(1, logo.size.height))
+        let size = NSSize(width: logo.size.width * ratio, height: logo.size.height * ratio)
+        logo.draw(in: NSRect(x: (1024 - size.width) / 2, y: (1024 - size.height) / 2, width: size.width, height: size.height))
+        return true
+    }
+}
 let ink = adaptive((0.26, 0.26, 0.28), (1.0, 0.95, 0.84))             // cream text
 let canvas = adaptive((0.98, 0.98, 0.97), (0.18, 0.13, 0.09))         // main background
 let surface = adaptive((1, 1, 1), (0.25, 0.18, 0.13))                 // cards, buttons
@@ -68,12 +172,15 @@ struct Library: Codable {
     var language = "system"
     /// "system", "light" or "dark".
     var appearance = "system"
+    /// App icon plate colour ("#RRGGBB") and accent colour ("" = built-in palette).
+    var iconColor = Palette.defaultIcon.hex
+    var accentColor = ""
     /// Legacy flag kept readable/writable for older library.json files.
     var english: Bool {
         get { language == "en" }
         set { language = newValue ? "en" : "zh-Hant" }
     }
-    enum CodingKeys: String, CodingKey { case profiles, selected, backupsByTheme, undoProfiles, appliedProfiles, english, language, appearance, inUse }
+    enum CodingKeys: String, CodingKey { case profiles, selected, backupsByTheme, undoProfiles, appliedProfiles, english, language, appearance, inUse, iconColor, accentColor }
     init() {}
     func encode(to encoder: Encoder) throws {
         var c = encoder.container(keyedBy: CodingKeys.self)
@@ -86,6 +193,8 @@ struct Library: Codable {
         try c.encode(appearance, forKey: .appearance)
         try c.encode(english, forKey: .english)
         try c.encodeIfPresent(inUse, forKey: .inUse)
+        try c.encode(iconColor, forKey: .iconColor)
+        try c.encode(accentColor, forKey: .accentColor)
     }
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
@@ -101,6 +210,8 @@ struct Library: Codable {
         let mode = try c.decodeIfPresent(String.self, forKey: .appearance) ?? "system"
         appearance = appearanceModes.contains(mode) ? mode : "system"
         inUse = try c.decodeIfPresent(String.self, forKey: .inUse)
+        iconColor = Rgb(hex: try c.decodeIfPresent(String.self, forKey: .iconColor))?.hex ?? Palette.defaultIcon.hex
+        accentColor = Rgb(hex: try c.decodeIfPresent(String.self, forKey: .accentColor))?.hex ?? ""
     }
 }
 struct PreviewInfo: Decodable {
@@ -164,7 +275,7 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
                   let name = table["languageName"] else { return nil }
             return (url.deletingPathExtension().lastPathComponent, name)
         }.sorted { a, b in
-            let order = ["zh-Hant", "en", "ja", "ko"]
+            let order = ["zh-Hant", "zh-Hans", "en", "ja", "ko"]
             let ia = order.firstIndex(of: a.code) ?? order.count, ib = order.firstIndex(of: b.code) ?? order.count
             return ia != ib ? ia < ib : a.code < b.code
         }
@@ -176,6 +287,12 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
         for preferred in Locale.preferredLanguages {
             if let exact = codes.first(where: { preferred.lowercased().hasPrefix($0.lowercased()) }) { return exact }
             let base = preferred.split(separator: "-").first.map(String.init) ?? preferred
+            // Chinese without a script ("zh-CN", "zh-TW"): the region decides Simplified or Traditional.
+            if base == "zh" {
+                let region = preferred.split(separator: "-").dropFirst().first.map { $0.uppercased() } ?? ""
+                let script = ["TW", "HK", "MO"].contains(region) ? "zh-Hant" : "zh-Hans"
+                if codes.contains(script) { return script }
+            }
             if let family = codes.first(where: { $0.split(separator: "-").first.map(String.init) == base }) { return family }
         }
         return codes.contains("en") ? "en" : (codes.first ?? "en")
@@ -213,7 +330,22 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
         applyAppearance()
         save()
     }
+    func setIconColor(_ color: Rgb) {
+        library.iconColor = color.hex
+        applyColors(); save()
+    }
+    func setAccentColor(_ color: Rgb?) {
+        library.accentColor = color?.hex ?? ""
+        applyColors(); save()
+    }
+    /// The Dock icon (while running) and the accent colour follow the saved choices.
+    func applyColors() {
+        pickedAccent = Rgb(hex: library.accentColor)
+        let plate = Rgb(hex: library.iconColor) ?? Palette.defaultIcon
+        NSApp?.applicationIconImage = plate == Palette.defaultIcon ? nil : appIcon(plate)
+    }
     func applyAppearance() {
+        applyColors()
         switch library.appearance {
         case "light": NSApp?.appearance = NSAppearance(named: .aqua)
         case "dark": NSApp?.appearance = NSAppearance(named: .darkAqua)
@@ -374,6 +506,11 @@ func runProcess(_ executable: URL, _ arguments: [String]) async throws -> String
     @Published var timeline: [URL]? = nil
     /// True while the hotspot calibration sheet is open.
     @Published var calibrating = false
+    /// The page shown in the Settings window: "general", "colors", "about" or "report".
+    @Published var settingsTab = "general"
+    /// SwiftUI's own "open Settings" action, captured from the main window (macOS 14 no longer
+    /// opens the Settings scene through the old showSettingsWindow: selector).
+    var openSettingsWindow: (() -> Void)?
 
     func importFrames(_ frames: [URL]) {
         guard !busy, let p = profile, let s = slot else { return }

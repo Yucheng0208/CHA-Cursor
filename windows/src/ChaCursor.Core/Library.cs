@@ -4,7 +4,7 @@ using System.Text.Json.Serialization;
 namespace ChaCursor.Core;
 
 /// <summary>
-/// The editable pointer slots. The four main modes match AniOnMac; "wait" also drives Windows'
+/// The editable pointer slots. The four main modes match the Mac edition; "wait" also drives Windows'
 /// "Working in Background" pointer unless that one has its own cursor (under "More pointers").
 /// </summary>
 public static class CursorModes
@@ -36,7 +36,7 @@ public static class CursorModes
     /// <summary>Localisation key for the slot's name.</summary>
     public static string NameKey(string key) => IsMain(key) ? key : "role." + key;
 
-    /// <summary>Wait and text cursors are usually centred; the others point from the top-left (as in AniOnMac).</summary>
+    /// <summary>Wait and text cursors are usually centred; the others point from the top-left (as in the Mac edition).</summary>
     public static (double X, double Y) DefaultHotspot(string key) =>
         key is Wait or Text or "Crosshair" or "SizeAll" or "SizeNS" or "SizeWE" or "SizeNWSE" or "SizeNESW" ? (0.5, 0.5) : (0, 0);
 }
@@ -107,6 +107,10 @@ public sealed class Library
     public string Language { get; set; } = "system";
     /// <summary>"system", "light" or "dark".</summary>
     public string Appearance { get; set; } = "system";
+    /// <summary>App icon plate colour as "#RRGGBB" (see <see cref="Palette"/>).</summary>
+    public string IconColor { get; set; } = Palette.DefaultIcon.Hex;
+    /// <summary>Accent colour as "#RRGGBB"; empty keeps the built-in pudding palette.</summary>
+    public string AccentColor { get; set; } = "";
 
     [JsonIgnore] public Profile? Current => Profiles.FirstOrDefault(p => p.Id == Selected);
 

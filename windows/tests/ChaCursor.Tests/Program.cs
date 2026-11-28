@@ -205,7 +205,7 @@ var tests = new List<(string Name, Action Run)>
         var covered = CursorModes.All.SelectMany(CursorModes.Roles).Select(r => r.RegistryName).Distinct().OrderBy(x => x).ToList();
         Eq(string.Join(",", CursorRole.All.Select(r => r.RegistryName).OrderBy(x => x)), string.Join(",", covered), "every Windows pointer reachable");
     }),
-    ("image imports use AniOnMac's default hotspots", () =>
+    ("image imports use the Mac edition's default hotspots", () =>
     {
         var frames = new List<CursorFrame> { new(new Bitmap32(21, 11), 100) };
         var wait = CursorOps.FromFrames(frames, CursorModes.Wait);
@@ -333,6 +333,32 @@ var tests = new List<(string Name, Action Run)>
         Eq("v1.1.0", Versions.FindWindowsRelease(doc.RootElement)?.GetProperty("tag_name").GetString(), "skips Mac and draft releases");
         using var macOnly = System.Text.Json.JsonDocument.Parse("""[{"tag_name":"v0.3.0","assets":[{"name":"AniOnMac.dmg"},{"name":"AniOnMac.zip"}]}]""");
         True(Versions.FindWindowsRelease(macOnly.RootElement) is null, "a Mac ZIP is not a Windows release");
+    }),
+    ("picked colours give readable accents in light and dark mode, and are saved", () =>
+    {
+        var white = new Rgb(255, 255, 255);
+        var darkCanvas = new Rgb(0x2E, 0x21, 0x17);
+        foreach (var p in Palette.Presets.Select(p => p.Color).Append(new Rgb(10, 20, 200)).Append(new Rgb(255, 255, 0)))
+        {
+            var light = Palette.Derive(p, dark: false);
+            True(Rgb.Contrast(light.Main, white) >= 4.5, $"{p.Hex} reads on white");
+            True(Rgb.Contrast(light.OnMain, light.Main) >= 4.5, $"{p.Hex} button text reads");
+            var dark = Palette.Derive(p, dark: true);
+            True(Rgb.Contrast(dark.Main, darkCanvas) >= 7, $"{p.Hex} stands out in dark mode");
+            True(Rgb.Contrast(dark.OnMain, dark.Main) >= 4.5, $"{p.Hex} dark button text reads");
+        }
+        Eq("#FAD66B", Rgb.Parse("fad66b")!.Value.Hex, "hex parse");
+        Eq("#AABBCC", Rgb.Parse("#abc")!.Value.Hex, "short hex");
+        True(Rgb.Parse("nope") is null, "bad hex");
+        var lib = Library.CreateNew("t");
+        lib.IconColor = "#F9C6C9"; lib.AccentColor = "#E39A55";
+        var back = Library.Deserialize(lib.Serialize());
+        Eq("#F9C6C9", back.IconColor, "icon colour saved"); Eq("#E39A55", back.AccentColor, "accent saved");
+        var old = System.Text.Json.Nodes.JsonNode.Parse(Library.CreateNew("t").Serialize())!.AsObject();
+        foreach (var key in old.Select(kv => kv.Key).Where(k => k.Contains("Color", StringComparison.OrdinalIgnoreCase)).ToList()) old.Remove(key);
+        var upgraded = Library.Deserialize(old.ToJsonString());
+        Eq(Palette.DefaultIcon.Hex, upgraded.IconColor, "old libraries get the default icon");
+        Eq("", upgraded.AccentColor, "and the built-in accent");
     }),
     ("calibration moves the hotspot by the mean click offset, ignoring one stray click", () =>
     {

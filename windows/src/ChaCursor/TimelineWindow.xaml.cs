@@ -10,7 +10,7 @@ using ChaCursor.Core;
 namespace ChaCursor;
 
 /// <summary>
-/// AniOnMac's timeline sheet: check the order of several still images (file name 1, 2, 3… by
+/// The Mac edition's timeline sheet: check the order of several still images (file name 1, 2, 3… by
 /// default), drag or nudge frames to reorder, drop unwanted ones, preview, then build the animation.
 /// </summary>
 public partial class TimelineWindow : Window
@@ -110,7 +110,7 @@ public partial class TimelineWindow : Window
         card.Children.Add(name);
         card.Children.Add(buttons);
 
-        // Drag a card onto another to move it there (live reordering, as in AniOnMac).
+        // Drag a card onto another to move it there (live reordering, as in the Mac edition).
         Point? pressedAt = null;
         card.PreviewMouseLeftButtonDown += (_, e) =>
             pressedAt = IsInsideButton(e.OriginalSource as DependencyObject) ? null : e.GetPosition(card);

@@ -91,6 +91,15 @@
               </StackPanel>
               <Button.ContextMenu><ContextMenu x:Name="AppearanceMenu" /></Button.ContextMenu>
             </Button>
+            <Button x:Name="ColorsButton" Style="{StaticResource MenuButton}" Click="OnColors" Margin="6,0,0,0">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Text="&#xE771;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+                <TextBlock x:Name="ColorsText" Margin="6,0,2,0" VerticalAlignment="Center" />
+              </StackPanel>
+            </Button>
+            <Button x:Name="SettingsButton" Style="{StaticResource MenuButton}" Click="OnSettings" Margin="6,0,0,0">
+              <TextBlock Text="&#xE713;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />
+            </Button>
             <Button x:Name="LanguageButton" Style="{StaticResource MenuButton}" Click="OnOpenMenu" Margin="6,0,0,0">
               <StackPanel Orientation="Horizontal">
                 <TextBlock Text="&#xE774;" FontFamily="{StaticResource IconFont}" FontSize="13" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" />

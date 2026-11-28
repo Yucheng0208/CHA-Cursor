@@ -130,6 +130,7 @@ struct ContentView: View {
     @State var showHotspot = true
     @State var confirmDelete = false
     @State var showSplash = true
+    @Environment(\.openSettings) private var openSettings
     var body: some View {
         HStack(spacing: 0) {
             sidebar
@@ -142,7 +143,10 @@ struct ContentView: View {
                 }
                 footer
             }.padding(26).frame(maxWidth: .infinity, maxHeight: .infinity).background(canvas)
-        }.foregroundStyle(ink).tint(accent)
+        }
+        // A new accent colour rebuilds the views so every control picks it up.
+        .id(studio.library.accentColor)
+        .foregroundStyle(ink).tint(accent)
             .frame(minWidth: 1060, minHeight: 780)
             .disabled(studio.busy || !studio.ready)
             .overlay { if studio.busy { VStack(spacing: 12) { ProgressView(); Text(studio.t("processing")) }.padding(28).background(.regularMaterial, in: RoundedRectangle(cornerRadius: 18)) } }
@@ -164,6 +168,7 @@ struct ContentView: View {
             // Don't start with the caret in the theme name: keystrokes typed
             // while the app launches would silently rename the theme.
             .overlay { if showSplash { LaunchSplash(ready: studio.ready) { showSplash = false } } }
+            .onAppear { studio.openSettingsWindow = { openSettings() } }
             .onAppear { DispatchQueue.main.async { NSApp.windows.forEach { $0.makeFirstResponder(nil) } } }
             .onChange(of: studio.ready) { if studio.ready { DispatchQueue.main.async { NSApp.windows.forEach { $0.makeFirstResponder(nil) } } } }
             .onChange(of: studio.role) { path = ""; studio.wandActive = false }
@@ -209,7 +214,7 @@ struct ContentView: View {
                 Label(studio.t("autoSave"), systemImage: "checkmark.circle").modifier(SecondaryCopy())
                     .help(studio.t("copyHint").replacingOccurrences(of: "\n", with: "，"))
                 HStack(spacing: 6) {
-                    Button(studio.t("aboutShort")) { showAbout(studio) }.buttonStyle(.link)
+                    Button(studio.t("aboutShort")) { showSettings(studio, tab: "about") }.buttonStyle(.link)
                     Text("·").foregroundStyle(.secondary)
                     Link(destination: projectURL) { Text("GitHub") }.help(studio.t("projectPage") + " · " + projectURL.absoluteString)
                     Text("·").foregroundStyle(.secondary)
@@ -264,6 +269,10 @@ struct ContentView: View {
                 Text(studio.t("subtitle")).font(.callout).foregroundStyle(.secondary)
             }
             HStack(spacing: 8) {
+                Button { showSettings(studio, tab: "colors") } label: { Label(studio.t("tab.colors"), systemImage: "paintpalette") }
+                    .buttonStyle(.borderless).help(studio.t("colorsHint"))
+                Button { showSettings(studio, tab: "general") } label: { Image(systemName: "gearshape") }
+                    .buttonStyle(.borderless).help(studio.t("tab.general"))
                 Menu {
                     Picker(studio.t("appearance"), selection: Binding(get: { studio.library.appearance }, set: { studio.setAppearance($0) })) {
                         ForEach(appearanceModes, id: \.self) { mode in Text(studio.t("appearance_" + mode)).tag(mode) }
@@ -485,27 +494,148 @@ struct ContentView: View {
 }
 
 
-@MainActor func showAbout(_ studio: Studio) {
-    let body = NSMutableParagraphStyle(); body.alignment = .center; body.paragraphSpacing = 6
-    let text = NSMutableAttributedString()
-    let plain: [NSAttributedString.Key: Any] = [.font: NSFont.systemFont(ofSize: 11), .foregroundColor: NSColor.labelColor, .paragraphStyle: body]
-    text.append(NSAttributedString(string: "Chest Hair Apartment Cursor\n", attributes: plain.merging([.font: NSFont.boldSystemFont(ofSize: 11)]) { $1 }))
-    text.append(NSAttributedString(string: studio.t("aboutDescription") + "\n", attributes: plain))
-    func link(_ url: URL) -> NSAttributedString { NSAttributedString(string: url.absoluteString, attributes: plain.merging([.link: url]) { $1 }) }
-    // Where it comes from: the original AniOnMac, then this renamed edition.
-    text.append(NSAttributedString(string: "\n" + studio.t("aboutOrigin") + "\n", attributes: plain))
-    text.append(NSAttributedString(string: studio.t("authorLine") + "\n", attributes: plain))
-    text.append(link(originalURL))
-    text.append(NSAttributedString(string: "\n\n" + studio.t("maintainerLine") + "\n", attributes: plain))
-    text.append(link(maintainerURL))
-    text.append(NSAttributedString(string: "\n", attributes: plain))
-    text.append(link(projectURL))
-    // Problem reports go to the issue tracker.
-    text.append(NSAttributedString(string: "\n\n" + studio.t("reportIssue") + "\n", attributes: plain.merging([.font: NSFont.boldSystemFont(ofSize: 11)]) { $1 }))
-    text.append(NSAttributedString(string: studio.t("reportIssueHint") + "\n", attributes: plain))
-    text.append(link(issuesURL))
-    NSApp.orderFrontStandardAboutPanel(options: [.credits: text, .applicationIcon: brandLogo])
+/// Opens the Settings window on one of its pages.
+@MainActor func showSettings(_ studio: Studio, tab: String) {
+    studio.settingsTab = tab
+    studio.openSettingsWindow?()
     NSApp.activate(ignoringOtherApps: true)
+}
+
+/// Settings and About in one window, with a tab bar: settings, colours, about and problem reports.
+struct SettingsView: View {
+    @ObservedObject var studio: Studio
+    static let tabs: [(id: String, symbol: String)] = [("general", "gearshape"), ("colors", "paintpalette"), ("about", "info.circle"), ("report", "exclamationmark.bubble")]
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 6) {
+                ForEach(Self.tabs, id: \.id) { tab in
+                    Button { studio.settingsTab = tab.id } label: {
+                        VStack(spacing: 4) {
+                            Image(systemName: tab.symbol).font(.system(size: 17))
+                            Text(studio.t("tab." + tab.id)).font(.caption)
+                        }.frame(width: 86, height: 50)
+                    }.buttonStyle(SmallActionStyle(row: true, selected: studio.settingsTab == tab.id, borderless: studio.settingsTab != tab.id))
+                }
+            }.padding(.vertical, 12).frame(maxWidth: .infinity).background(cream)
+            Divider()
+            Group {
+                switch studio.settingsTab {
+                case "colors": colors
+                case "about": about
+                case "report": report
+                default: general
+                }
+            }.padding(24).frame(maxWidth: .infinity, alignment: .topLeading)
+        }
+        .frame(width: 560).fixedSize(horizontal: false, vertical: true)
+        .background(canvas).foregroundStyle(ink).tint(accent)
+        .id(studio.library.accentColor)
+    }
+
+    // General: appearance and language.
+    var general: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            row(studio.t("appearance")) {
+                Picker(studio.t("appearance"), selection: Binding(get: { studio.library.appearance }, set: { studio.setAppearance($0) })) {
+                    ForEach(appearanceModes, id: \.self) { Text(studio.t("appearance_" + $0)).tag($0) }
+                }.pickerStyle(.segmented).labelsHidden().frame(width: 280)
+            }
+            row(studio.t("language")) {
+                Picker(studio.t("language"), selection: Binding(get: { studio.library.language }, set: { studio.setLanguage($0) })) {
+                    Text(studio.t("languageSystem")).tag("system")
+                    ForEach(studio.languages, id: \.code) { Text($0.name).tag($0.code) }
+                }.labelsHidden().frame(width: 280)
+            }
+            Text(studio.t("autoSave")).modifier(SecondaryCopy())
+        }
+    }
+    func row<Content: View>(_ title: String, @ViewBuilder _ content: () -> Content) -> some View {
+        HStack { Text(title).font(.callout.weight(.semibold)).frame(width: 110, alignment: .leading); content(); Spacer(minLength: 0) }
+    }
+
+    // Colours: the icon plate and the accent colour.
+    var colors: some View {
+        let icon = Rgb(hex: studio.library.iconColor) ?? Palette.defaultIcon
+        let picked = Rgb(hex: studio.library.accentColor)
+        return VStack(alignment: .leading, spacing: 14) {
+            HStack(alignment: .top, spacing: 16) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(studio.t("iconColor")).font(.callout.weight(.semibold))
+                    Text(studio.t("iconColorHint")).modifier(SecondaryCopy()).fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer()
+                Image(nsImage: appIcon(icon)).resizable().interpolation(.high).frame(width: 64, height: 64)
+            }
+            HStack(spacing: 10) {
+                ForEach(Palette.presets, id: \.id) { p in swatch(p.color.color, studio.t("color." + p.id), icon == p.color) { studio.setIconColor(p.color) } }
+                custom(selected: !Palette.presets.contains { $0.color == icon }, color: icon) { studio.setIconColor($0) }
+            }
+            Divider().padding(.vertical, 4)
+            Text(studio.t("accentColor")).font(.callout.weight(.semibold))
+            Text(studio.t("accentColorHint")).modifier(SecondaryCopy()).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 10) {
+                swatch(nil, studio.t("color.default"), picked == nil) { studio.setAccentColor(nil) }
+                ForEach(Palette.presets, id: \.id) { p in swatch(p.color.color, studio.t("color." + p.id), picked == p.color) { studio.setAccentColor(p.color) } }
+                custom(selected: picked.map { c in !Palette.presets.contains { $0.color == c } } ?? false, color: picked ?? Palette.presets[0].color) { studio.setAccentColor($0) }
+            }
+        }
+    }
+    func swatch(_ color: Color?, _ name: String, _ selected: Bool, pick: @escaping () -> Void) -> some View {
+        Button(action: pick) {
+            VStack(spacing: 6) {
+                Circle().fill(color.map { AnyShapeStyle($0) } ?? AnyShapeStyle(LinearGradient(colors: [Color(red: 0.74, green: 0.39, blue: 0.13), Color(red: 0.98, green: 0.84, blue: 0.42)], startPoint: .topLeading, endPoint: .bottomTrailing)))
+                    .frame(width: 30, height: 30)
+                    .overlay(Circle().stroke(selected ? accent : Color.gray.opacity(0.35), lineWidth: selected ? 3 : 1).padding(-4))
+                Text(name).font(.caption2.weight(selected ? .semibold : .regular)).lineLimit(1)
+            }.frame(width: 48)
+        }.buttonStyle(.plain).help(name)
+    }
+    func custom(selected: Bool, color: Rgb, pick: @escaping (Rgb) -> Void) -> some View {
+        VStack(spacing: 6) {
+            ColorPicker(studio.t("color.custom"), selection: Binding(get: { color.color }, set: { if let c = Rgb(NSColor($0)) { pick(c) } }), supportsOpacity: false)
+                .labelsHidden().frame(width: 30, height: 30)
+                .overlay(Circle().stroke(selected ? accent : Color.clear, lineWidth: 3).padding(-4).allowsHitTesting(false))
+            Text(studio.t("color.custom")).font(.caption2.weight(selected ? .semibold : .regular)).lineLimit(1)
+        }.frame(width: 48).help(studio.t("color.custom"))
+    }
+
+    // About: what it is, where it comes from, who keeps it going.
+    var about: some View {
+        VStack(spacing: 10) {
+            Image(nsImage: brandLogo).resizable().interpolation(.high).scaledToFit().frame(width: 110)
+            Text(appName).font(.system(size: 22, weight: .bold, design: .rounded))
+            Text("Chest Hair Apartment Cursor · v" + studio.appVersion).font(.caption).foregroundStyle(.secondary)
+            Text(studio.t("aboutDescription")).multilineTextAlignment(.center).modifier(SecondaryCopy()).fixedSize(horizontal: false, vertical: true)
+            Divider().padding(.vertical, 6)
+            Text(studio.t("aboutOrigin")).font(.callout).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 14) {
+                Link(studio.t("authorLine"), destination: originalURL)
+                Text("·").foregroundStyle(.secondary)
+                Link(studio.t("maintainerLine"), destination: maintainerURL)
+            }.font(.callout)
+            HStack(spacing: 10) {
+                Link(destination: projectURL) { Label(studio.t("projectPage"), systemImage: "link") }.buttonStyle(SmallActionStyle())
+                Button { studio.checkForUpdates() } label: { Label(studio.t("checkUpdates"), systemImage: "arrow.triangle.2.circlepath") }
+                    .buttonStyle(SmallActionStyle()).disabled(studio.checkingUpdates)
+            }.padding(.top, 6)
+        }.frame(maxWidth: .infinity)
+    }
+
+    // Problem reports: what to include, and a button to GitHub Issues.
+    var report: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(studio.t("reportIssue")).font(.title3.weight(.semibold))
+            Text(studio.t("reportIssueHint")).modifier(SecondaryCopy()).fixedSize(horizontal: false, vertical: true)
+            VStack(alignment: .leading, spacing: 6) {
+                ForEach(studio.t("reportTips").split(separator: "\n").map(String.init), id: \.self) { tip in
+                    Label(tip, systemImage: "checkmark.circle").font(.callout)
+                }
+            }.padding(14).frame(maxWidth: .infinity, alignment: .leading).background(cream, in: RoundedRectangle(cornerRadius: 12))
+            Text(studio.t("updateCurrent") + " " + studio.appVersion).font(.caption).foregroundStyle(.secondary)
+            Link(destination: issuesURL) { Label(studio.t("openIssues"), systemImage: "arrow.up.right.square").padding(.horizontal, 6) }
+                .buttonStyle(SmallActionStyle(primary: true))
+        }
+    }
 }
 
 @main struct CursorApp: App {
@@ -515,14 +645,16 @@ struct ContentView: View {
             .commands {
                 CommandGroup(replacing: .newItem) {}
                 CommandGroup(replacing: .appInfo) {
-                    Button(studio.t("about")) { showAbout(studio) }
+                    Button(studio.t("about")) { showSettings(studio, tab: "about") }
                     Button(studio.t("checkUpdates") + "…") { studio.checkForUpdates() }.disabled(studio.checkingUpdates)
                 }
                 CommandGroup(replacing: .help) {
                     Link(studio.t("projectPage"), destination: projectURL)
-                    Link(studio.t("reportIssue") + "…", destination: issuesURL)
+                    Button(studio.t("reportIssue") + "…") { showSettings(studio, tab: "report") }
                 }
             }
+        // Settings, colours, About and problem reports (⌘,).
+        Settings { SettingsView(studio: studio) }
     }
 }
 

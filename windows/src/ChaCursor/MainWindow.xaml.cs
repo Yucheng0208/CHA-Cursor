@@ -11,7 +11,7 @@ using Microsoft.Win32;
 
 namespace ChaCursor;
 
-/// <summary>The main window, laid out like AniOnMac's ContentView: sidebar with themes,
+/// <summary>The main window, laid out like the Mac edition's ContentView: sidebar with themes,
 /// header, four mode tabs, the editor card and the footer toolbar.</summary>
 public partial class MainWindow : Window
 {
@@ -290,6 +290,9 @@ public partial class MainWindow : Window
         ThemeNameBox.ToolTip = T("themeName");
         SubtitleText.Text = T("subtitle");
         AppearanceText.Text = T("appearance_" + _studio.Library.Appearance);
+        ColorsText.Text = T("tab.colors");
+        ColorsButton.ToolTip = T("colorsHint");
+        SettingsButton.ToolTip = T("settings");
         AppearanceButton.ToolTip = T("appearance");
         LanguageText.Text = _studio.Library.Language == "system" ? T("languageSystem") : T("languageName");
         LanguageButton.ToolTip = T("language");
@@ -462,11 +465,17 @@ public partial class MainWindow : Window
             _studio.RemoveTheme();
     }
 
-    void OnAbout(object sender, RoutedEventArgs e) => new AboutWindow { Owner = this }.ShowDialog();
+    void ShowSettings(string tab) => new SettingsWindow(_studio, this, tab) { Owner = this }.ShowDialog();
+    void OnColors(object sender, RoutedEventArgs e) => ShowSettings(SettingsWindow.Colors);
+    void OnSettings(object sender, RoutedEventArgs e) => ShowSettings(SettingsWindow.General);
+    void OnAbout(object sender, RoutedEventArgs e) => ShowSettings(SettingsWindow.About);
 
     void OnGitHub(object sender, RoutedEventArgs e) => UpdateChecker.Open(UpdateChecker.ProjectUrl);
 
-    async void OnCheckUpdates(object sender, RoutedEventArgs e)
+    async void OnCheckUpdates(object sender, RoutedEventArgs e) => await CheckForUpdatesAsync(this);
+
+    /// <summary>Checks GitHub for a newer Windows release and tells the user, over <paramref name="owner"/>.</summary>
+    public async Task CheckForUpdatesAsync(Window owner)
     {
         try
         {
@@ -476,22 +485,22 @@ public partial class MainWindow : Window
             switch (outcome)
             {
                 case UpdateChecker.Outcome.UpdateAvailable:
-                    if (MessageBox.Show(this, $"{T("updateCurrent")} {UpdateChecker.AppVersion}", $"{T("updateAvailable")} {tag}",
+                    if (MessageBox.Show(owner, $"{T("updateCurrent")} {UpdateChecker.AppVersion}", $"{T("updateAvailable")} {tag}",
                                         MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
                         UpdateChecker.Open(url ?? UpdateChecker.ReleasesUrl);
                     break;
                 case UpdateChecker.Outcome.UpToDate:
-                    MessageBox.Show(this, $"{T("updateCurrent")} {UpdateChecker.AppVersion}", T("updateLatest"), MessageBoxButton.OK, MessageBoxImage.Information);
+                    MessageBox.Show(owner, $"{T("updateCurrent")} {UpdateChecker.AppVersion}", T("updateLatest"), MessageBoxButton.OK, MessageBoxImage.Information);
                     break;
                 default:
-                    if (MessageBox.Show(this, T("updateNoRelease"), T("updateNone"), MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
+                    if (MessageBox.Show(owner, T("updateNoRelease"), T("updateNone"), MessageBoxButton.OKCancel, MessageBoxImage.Information) == MessageBoxResult.OK)
                         UpdateChecker.Open(UpdateChecker.ProjectUrl);
                     break;
             }
         }
         catch (Exception ex)
         {
-            MessageBox.Show(this, ex.Message, T("updateFailed"), MessageBoxButton.OK, MessageBoxImage.Warning);
+            MessageBox.Show(owner, ex.Message, T("updateFailed"), MessageBoxButton.OK, MessageBoxImage.Warning);
         }
     }
 
