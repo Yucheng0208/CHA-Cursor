@@ -16,7 +16,7 @@ Chest Hair Apartment Cursor ([AniOnMac](https://github.com/lx3211/AniOnMac) 기�
 
 [English](README.md) · [繁體中文（臺灣）](README.tw.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · **한국어**
 
-<img src="docs/images/screenshot.jpg" width="880" alt="다크 모드의 CHA Cursor 메인 화면">
+<img src="docs/images/ko/main-dark.jpg" width="880" alt="다크 모드의 CHA Cursor 메인 화면">
 
 </div>
 
@@ -88,7 +88,7 @@ CHA Cursor은 Apple의 공증을 받지 않았기 때문에 처음 열 때 macOS
 
 어떤 소스든 프레임 순서, 속도, 핫스팟이 유지됩니다.
 
-<div align="center"><img src="docs/images/background-removal.jpg" width="760" alt="마술봉으로 배경 제거"></div>
+<div align="center"><img src="docs/images/ko/wand.jpg" width="760" alt="마술봉으로 배경 제거"></div>
 
 ### 핫스팟 보정
 
@@ -191,6 +191,6 @@ macos/
 
 제작 **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
 
-**布丁老師YC**가 계속 유지 관리하고 있습니다 · [github.com/Yucheng0208](https://github.com/Yucheng0208)
+**布丁老師(YC)**가 계속 유지 관리하고 있습니다 · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

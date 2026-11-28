@@ -16,7 +16,7 @@ Chest Hair Apartment Cursor（[AniOnMac](https://github.com/lx3211/AniOnMac) が
 
 [English](README.md) · [繁體中文（臺灣）](README.tw.md) · [简体中文](README.zh-Hans.md) · **日本語** · [한국어](README.ko.md)
 
-<img src="docs/images/screenshot.jpg" width="880" alt="ダークモードの CHA Cursor メイン画面">
+<img src="docs/images/ja/main-dark.jpg" width="880" alt="ダークモードの CHA Cursor メイン画面">
 
 </div>
 
@@ -88,7 +88,7 @@ CHA Cursor は Apple の公証を受けていないため、初回は macOS に�
 
 どの素材でも、コマ順・速度・ホットスポットは保持されます。
 
-<div align="center"><img src="docs/images/background-removal.jpg" width="760" alt="自動選択ツールで背景を削除"></div>
+<div align="center"><img src="docs/images/ja/wand.jpg" width="760" alt="自動選択ツールで背景を削除"></div>
 
 ### ホットスポットの補正
 
@@ -191,6 +191,6 @@ macos/
 
 作者 **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
 
-**布丁老師YC** がメンテナンスを続けています · [github.com/Yucheng0208](https://github.com/Yucheng0208)
+**布丁老師(YC)** がメンテナンスを続けています · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

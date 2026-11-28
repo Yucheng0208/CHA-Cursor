@@ -16,7 +16,7 @@ Chest Hair Apartment Cursor，以 [AniOnMac](https://github.com/lx3211/AniOnMac)
 
 [English](README.md) · [繁體中文（臺灣）](README.tw.md) · **简体中文** · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="docs/images/screenshot.jpg" width="880" alt="CHA Cursor 深色模式主画面">
+<img src="docs/images/zh-Hans/main-dark.jpg" width="880" alt="CHA Cursor 深色模式主画面">
 
 </div>
 
@@ -88,7 +88,7 @@ CHA Cursor 没有经过 Apple 公证，所以第一次打开时 macOS 会挡下�
 
 所有来源都会保留动画顺序、速度与定位点
 
-<div align="center"><img src="docs/images/background-removal.jpg" width="760" alt="魔棒去背景"></div>
+<div align="center"><img src="docs/images/zh-Hans/wand.jpg" width="760" alt="魔棒去背景"></div>
 
 ### 定位点校准
 
@@ -191,6 +191,6 @@ macos/
 
 作者 **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
 
-由**布丁老師YC**持续维护中 · [github.com/Yucheng0208](https://github.com/Yucheng0208)
+由**布丁老師(YC)**持续维护中 · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>

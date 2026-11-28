@@ -16,7 +16,7 @@ Import `.ani`, PNG or GIF, remove backgrounds in one click, tune size and hotspo
 
 **English** · [繁體中文（臺灣）](README.tw.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="docs/images/screenshot.jpg" width="880" alt="CHA Cursor main window in dark mode">
+<img src="docs/images/en/main-dark.jpg" width="880" alt="CHA Cursor main window in dark mode">
 
 </div>
 
@@ -88,7 +88,7 @@ Open **04 Remove background** below the hotspot settings.
 
 Frame order, timing and hotspot are preserved for every source.
 
-<div align="center"><img src="docs/images/background-removal.jpg" width="760" alt="Magic wand background removal"></div>
+<div align="center"><img src="docs/images/en/wand.jpg" width="760" alt="Magic wand background removal"></div>
 
 ### Hotspot calibration
 
@@ -191,6 +191,6 @@ Found a bug or have an idea? Open an issue on [GitHub Issues](https://github.com
 
 Made by **[lx3211](https://github.com/lx3211)** · [github.com/lx3211/AniOnMac](https://github.com/lx3211/AniOnMac)
 
-Maintained by **布丁老師YC** · [github.com/Yucheng0208](https://github.com/Yucheng0208)
+Maintained by **布丁老師(YC)** · [github.com/Yucheng0208](https://github.com/Yucheng0208)
 
 </div>
