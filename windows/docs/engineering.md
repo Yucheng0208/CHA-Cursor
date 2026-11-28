@@ -79,6 +79,7 @@ docs/                          This guide, the user guide, screenshots
 Run the app:
 
 ```powershell
+cd windows
 dotnet run --project src/ChaCursor
 ```
 

@@ -24,7 +24,7 @@
 | macOS | `CHA-Cursor-macOS-universal.dmg` | macOS 14 이상, Apple Silicon 또는 Intel | [macOS 안내](macos/README.ko.md) |
 | Windows | `CHA-Cursor-win-x64.zip` / `CHA-Cursor-win-arm64.zip` | Windows 10 또는 11, x64 또는 ARM | [Windows 안내](windows/README.ko.md) |
 
-두 에디션 모두 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases)에서 받을 수 있습니다. 에디션마다 버전 번호가 따로 있으며, Mac 릴리스에는 DMG가, Windows 릴리스에는 ZIP이 들어 있습니다.
+두 에디션 모두 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases)에서 받을 수 있습니다. 두 에디션은 같은 버전 번호(현재 v2.0.0)를 쓰며 같은 릴리스로 함께 배포됩니다. macOS는 DMG, Windows는 ZIP입니다.
 
 ## 기능
 
@@ -35,6 +35,7 @@
 - 드래그나 X / Y로 핫스팟 조정, 그리고 **핫스팟 보정**: 내 커서로 점 5개를 클릭하면 자동으로 보정
 - 모드마다 **그리기 스타일**: 고해상도, 픽셀, 계단 테두리
 - 라이트와 다크 테마, 푸딩 오프닝 애니메이션
+- 설정 창에는 탭 4개가 있습니다: 설정, 색상(앱 아이콘 색과 강조 색을 푸딩 색상에서 고르거나 원하는 색으로 지정), 정보, 문제 신고
 
 ## 저장소 구조
 

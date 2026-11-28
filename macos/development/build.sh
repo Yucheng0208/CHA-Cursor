@@ -36,7 +36,7 @@ import plistlib, os
 from pathlib import Path
 p=Path('CHA Cursor.app/Contents/Info.plist')
 langs=sorted(x.stem for x in Path('development/resources').glob('*.json'))
-p.write_bytes(plistlib.dumps(dict(CFBundleDevelopmentRegion='en',CFBundleLocalizations=langs,CFBundleAllowMixedLocalizations=True,CFBundleExecutable='CHA Cursor',CFBundleIdentifier='io.anionmac.app',CFBundleName='CHA Cursor',CFBundleDisplayName='CHA Cursor',CFBundleIconFile='PurinIcon',CFBundlePackageType='APPL',CFBundleShortVersionString='0.3.0',CFBundleVersion='6',NSHumanReadableCopyright='© lx3211 · https://github.com/lx3211/AniOnMac',CHACursorCommit=os.environ.get('commit',''),CHACursorCommitDate=os.environ.get('commit_date',''),LSMinimumSystemVersion='14.0',NSHighResolutionCapable=True)))
+p.write_bytes(plistlib.dumps(dict(CFBundleDevelopmentRegion='en',CFBundleLocalizations=langs,CFBundleAllowMixedLocalizations=True,CFBundleExecutable='CHA Cursor',CFBundleIdentifier='io.anionmac.app',CFBundleName='CHA Cursor',CFBundleDisplayName='CHA Cursor',CFBundleIconFile='PurinIcon',CFBundlePackageType='APPL',CFBundleShortVersionString='2.0.0',CFBundleVersion='7',NSHumanReadableCopyright='© lx3211 · https://github.com/lx3211/AniOnMac',CHACursorCommit=os.environ.get('commit',''),CHACursorCommitDate=os.environ.get('commit_date',''),LSMinimumSystemVersion='14.0',NSHighResolutionCapable=True)))
 PY
 codesign --force --sign - "$app"
 codesign --verify --deep --strict "$app"

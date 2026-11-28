@@ -15,7 +15,7 @@
 
 ---
 
-CHA Cursor is the Windows edition of AniOnMac. Import `.ani`, `.cur`, PNG, GIF or a folder of images, remove the background in one click, place the hotspot, and apply it as your Windows pointer. No drawing skills, no administrator rights.
+CHA Cursor for Windows is the Windows edition of CHA Cursor, built on [AniOnMac](https://github.com/lx3211/AniOnMac) by lx3211. Import `.ani`, `.cur`, PNG, GIF or a folder of images, remove the background in one click, place the hotspot, and apply it as your Windows pointer. No drawing skills, no administrator rights.
 
 ![CHA Cursor main window](docs/images/en/main.png)
 
@@ -32,6 +32,7 @@ CHA Cursor is the Windows edition of AniOnMac. Import `.ani`, `.cur`, PNG, GIF o
 - **Pointer size**: the same global size as Windows Settings (32–256 px), kept in sync.
 - **Undo**: *Undo last change* and *Restore Windows appearance* are one click away.
 - **Light and dark**: pudding-coloured themes, in 繁體中文, 简体中文, English, 日本語 and 한국어.
+- **Settings window with four tabs**: settings, colours (pick the app icon colour and the accent colour from the pudding presets or any custom colour), about, and problem reports
 
 ## Download
 
@@ -68,6 +69,7 @@ The full walkthrough is in the [user guide](docs/user-guide.md).
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
 
 ```powershell
+cd windows
 dotnet run --project src/ChaCursor
 ```
 

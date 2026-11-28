@@ -24,7 +24,7 @@
 | macOS | `CHA-Cursor-macOS-universal.dmg` | macOS 14 以降、Apple シリコンまたは Intel | [macOS の説明](macos/README.ja.md) |
 | Windows | `CHA-Cursor-win-x64.zip`／`CHA-Cursor-win-arm64.zip` | Windows 10 または 11、x64 または ARM | [Windows の説明](windows/README.ja.md) |
 
-どちらも [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases) からダウンロードできます。エディションごとにバージョン番号が異なり、Mac 版のリリースには DMG、Windows 版のリリースには ZIP が付いています。
+どちらも [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases) からダウンロードできます。2 つのエディションは同じバージョン番号（現在は v2.0.0）で、同じリリースで公開されます。macOS は DMG、Windows は ZIP です。
 
 ## 機能
 
@@ -35,6 +35,7 @@
 - ドラッグや X／Y でホットスポットを調整。さらに**ホットスポットの補正**：自分のカーソルで 5 つの点をクリックすると自動で補正
 - モードごとの**描画スタイル**：高解像度、ドット絵、ギザギザ
 - ライトとダークのテーマ、プリンのオープニングアニメーション
+- 設定ウインドウには 4 つのタブがあります：設定、カラー（アプリアイコンの色とアクセントカラーをプリンの色から選ぶか、好きな色を指定）、情報、不具合の報告
 
 ## リポジトリ構成
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="AniOnMac 圖示">
+<img src="docs/images/icon.png" width="112" alt="CHA Cursor 圖示">
 
 # CHA Cursor
 
@@ -14,9 +14,9 @@ Chest Hair Apartment Cursor，以 [AniOnMac](https://github.com/lx3211/AniOnMac)
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
 [![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
-[English](README.md) · **繁體中文（臺灣）** · [日本語](README.ja.md) · [한국어](README.ko.md)
+[English](README.md) · **繁體中文（臺灣）** · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="docs/images/screenshot.jpg" width="880" alt="AniOnMac 深色模式主畫面">
+<img src="docs/images/screenshot.jpg" width="880" alt="CHA Cursor 深色模式主畫面">
 
 </div>
 
@@ -32,9 +32,10 @@ Chest Hair Apartment Cursor，以 [AniOnMac](https://github.com/lx3211/AniOnMac)
 | **精準定位點** | 在 1:1 預覽上拖曳或輸入 X／Y，動畫、速度與定位點永遠保持同步 |
 | **定位點校正** | 用你自己的游標依序點 5 個點點，程式會量出尖端偏了多少並自動修正定位點 |
 | **繪製風格** | 每個模式各自選擇：**高解析**（邊緣平滑）、**像素感**（看得到一格一格的方塊）或**鋸齒邊**（像舊式游標的硬邊） |
+| **配色** | 在設定視窗（<kbd>⌘</kbd> <kbd>,</kbd>）選擇 App 圖示底色和強調色，可以從布丁色系挑，也能自訂任何顏色 |
 | **主題管理** | 主題自動編號，目前套用的主題有「使用中」標籤，自動儲存並可復原上一步 |
 | **淺色與深色** | 跟隨系統或自行選擇，深色模式採用布丁風格的焦糖棕與卡士達黃 |
-| **四種語言** | 繁體中文（臺灣）、English、日本語、한국어，預設跟隨系統，連選單列也一起切換 |
+| **五種語言** | 繁體中文（臺灣）、简体中文、English、日本語、한국어，預設跟隨系統，連選單列也一起切換 |
 | **檢查更新** | 到 GitHub 檢查是否有新版本與新的推送 |
 
 ## 安裝
@@ -65,7 +66,7 @@ CHA Cursor 沒有經過 Apple 公證，所以第一次打開時 macOS 會擋下�
 
 1. 在上方選擇模式：**普通游標**、**連結指向**、**文字選取**或**等待狀態**。
 2. 拖入 `.ani`、PNG、GIF 或一整個圖片資料夾。
-3. 調整大小、繪製風格、定位點與去背，按下「**套用主題**」（<kbd>⌘</kbd> <kbd></kbd>）。
+3. 調整大小、繪製風格、定位點與去背，按下「**套用主題**」（<kbd>⌘</kbd> <kbd>↩</kbd>）。
 
 ## 製作游標
 
@@ -160,8 +161,8 @@ sh development/package.sh       # 打包成發佈用的 ZIP
 ## 專案結構
 
 ```text
-CHA-Cursor/
-├── README.md / README.tw.md / README.ja.md / README.ko.md
+macos/
+├── README.md / README.tw.md / README.zh-Hans.md / README.ja.md / README.ko.md
 ├── docs/images/               # README 使用的圖片
 └── development/
     ├── app/
@@ -172,7 +173,7 @@ CHA-Cursor/
     │   ├── cursorctl.m        # 註冊系統游標、備份與驗證
     │   ├── native_defaults.h  # 讀取 Apple 原生游標圖
     │   └── CursorRefresh.m    # 即時更新與按鈕游標
-    ├── resources/             # en／zh-Hant／ja／ko 翻譯與 App 圖示
+    ├── resources/             # en／zh-Hant／zh-Hans／ja／ko 翻譯與 App 圖示
     ├── tests/                 # 轉檔、游標與 App 狀態測試
     ├── build.sh · test.sh · package.sh
     └── tools/                 # 圖示產生工具

@@ -24,7 +24,7 @@ Turn images, GIFs and cursor files into your own mouse pointers: import, remove 
 | macOS | `CHA-Cursor-macOS-universal.dmg` | macOS 14 or later, Apple Silicon or Intel | [macOS README](macos/README.md) |
 | Windows | `CHA-Cursor-win-x64.zip` / `CHA-Cursor-win-arm64.zip` | Windows 10 or 11, x64 or ARM | [Windows README](windows/README.md) |
 
-Get both from [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases). Each edition has its own version number; the Mac release carries the DMG and the Windows release the ZIPs.
+Get both from [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases). Both editions share one version number (currently v2.0.0) and ship in the same release: the DMG for macOS and the ZIPs for Windows.
 
 ## Features
 
@@ -35,6 +35,7 @@ Get both from [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases). Ea
 - Hotspot by dragging or X / Y, plus **hotspot calibration**: click five dots with your own cursor and the hotspot is corrected for you
 - **Drawing style** per mode: High-res, Pixel or Jagged
 - Light and dark themes, and a pudding opening animation
+- Settings window with four tabs: settings, colours (pick the app icon colour and the accent colour from the pudding presets or any custom colour), about, and problem reports
 
 ## Repository layout
 

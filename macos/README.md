@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="AniOnMac icon">
+<img src="docs/images/icon.png" width="112" alt="CHA Cursor icon">
 
 # CHA Cursor
 
@@ -14,9 +14,9 @@ Import `.ani`, PNG or GIF, remove backgrounds in one click, tune size and hotspo
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
 [![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
-**English** · [繁體中文（臺灣）](README.tw.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+**English** · [繁體中文（臺灣）](README.tw.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
 
-<img src="docs/images/screenshot.jpg" width="880" alt="AniOnMac main window in dark mode">
+<img src="docs/images/screenshot.jpg" width="880" alt="CHA Cursor main window in dark mode">
 
 </div>
 
@@ -32,9 +32,10 @@ Import `.ani`, PNG or GIF, remove backgrounds in one click, tune size and hotspo
 | **Precise hotspot** | Drag on the 1:1 preview or type X / Y; the animation, timing and hotspot always stay in sync |
 | **Hotspot calibration** | Click five dots with your own cursor; the app measures how far off the tip is and corrects the hotspot for you |
 | **Drawing style** | Per mode: **High-res** (smooth edges), **Pixel** (visible square pixels) or **Jagged** (hard edges like classic pointers) |
+| **Colours** | Pick the app icon colour and the accent colour from the pudding presets or any custom colour, in the Settings window (<kbd>⌘</kbd> <kbd>,</kbd>) |
 | **Themes** | Unlimited numbered themes with an **In use** tag, auto-save and one-step undo |
 | **Light & dark** | Follows the system or pick one; the dark palette is a warm, pudding-inspired brown and custard |
-| **4 languages** | 繁體中文（臺灣）, English, 日本語, 한국어 — follows the system by default, menu bar included |
+| **5 languages** | 繁體中文（臺灣）, 简体中文, English, 日本語, 한국어 — follows the system by default, menu bar included |
 | **Updates** | Checks GitHub for new releases and new pushes |
 
 ## Installation
@@ -65,7 +66,7 @@ To update, quit CHA Cursor and replace it in **Applications** with the new versi
 
 1. Pick a mode at the top: **Arrow**, **Pointing**, **IBeam** or **Wait**.
 2. Drop in an `.ani`, PNG, GIF or a folder of images.
-3. Adjust size, style, hotspot and background, then press **Apply theme** (<kbd>⌘</kbd> <kbd></kbd>).
+3. Adjust size, style, hotspot and background, then press **Apply theme** (<kbd>⌘</kbd> <kbd>↩</kbd>).
 
 ## Making a cursor
 
@@ -160,8 +161,8 @@ Everything lives in `~/Library/Application Support/AniOnMac/`:
 ## Project layout
 
 ```text
-CHA-Cursor/
-├── README.md / README.tw.md / README.ja.md / README.ko.md
+macos/
+├── README.md / README.tw.md / README.zh-Hans.md / README.ja.md / README.ko.md
 ├── docs/images/               # Pictures used by the READMEs
 └── development/
     ├── app/
@@ -172,7 +173,7 @@ CHA-Cursor/
     │   ├── cursorctl.m        # Registers system cursors, backups and verification
     │   ├── native_defaults.h  # Reads Apple's own cursor artwork
     │   └── CursorRefresh.m    # Live refresh and button cursors
-    ├── resources/             # en / zh-Hant / ja / ko translations and the app icon
+    ├── resources/             # en / zh-Hant / zh-Hans / ja / ko translations and the app icon
     ├── tests/                 # Converter, cursor and app-state tests
     ├── build.sh · test.sh · package.sh
     └── tools/                 # Icon generation

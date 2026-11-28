@@ -15,7 +15,7 @@
 
 ---
 
-CHA Cursor は AniOnMac の Windows 版です。`.ani`、`.cur`、PNG、GIF、または画像のフォルダを読み込み、ワンクリックで背景を削除し、ホットスポットを配置して、Windows のポインターとして適用できます。絵を描く技術も管理者権限も必要ありません。
+CHA Cursor の Windows 版で、lx3211 による [AniOnMac](https://github.com/lx3211/AniOnMac) がベースです。`.ani`、`.cur`、PNG、GIF、または画像のフォルダを読み込み、ワンクリックで背景を削除し、ホットスポットを配置して、Windows のポインターとして適用できます。絵を描く技術も管理者権限も必要ありません。
 
 ![CHA Cursor のメインウィンドウ](docs/images/ja/main.png)
 
@@ -32,6 +32,7 @@ CHA Cursor は AniOnMac の Windows 版です。`.ani`、`.cur`、PNG、GIF、�
 - **ポインターのサイズ**：Windows の設定と同じ全体共通のサイズ（32〜256 px）で、常に同期されます。
 - **元に戻す**：*直前の変更を元に戻す* と *Windows の標準ポインターに戻す* がワンクリックで使えます。
 - **ライトとダーク**：プリンをイメージした配色で、繁體中文、简体中文、English、日本語、한국어 に対応しています。
+- **設定ウインドウには 4 つのタブがあります**：設定、カラー（アプリアイコンの色とアクセントカラーをプリンの色から選ぶか、好きな色を指定）、情報、不具合の報告
 
 ## ダウンロード
 
@@ -68,6 +69,7 @@ Windows 10 または Windows 11 が必要です。
 [.NET 10 SDK](https://dotnet.microsoft.com/download) が必要です。
 
 ```powershell
+cd windows
 dotnet run --project src/ChaCursor
 ```
 

@@ -24,7 +24,7 @@
 | macOS | `CHA-Cursor-macOS-universal.dmg` | macOS 14 以上，Apple Silicon 或 Intel | [macOS 說明](macos/README.tw.md) |
 | Windows | `CHA-Cursor-win-x64.zip`／`CHA-Cursor-win-arm64.zip` | Windows 10 或 11，x64 或 ARM | [Windows 說明](windows/README.tw.md) |
 
-兩個版本都在 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases) 下載。兩邊各有自己的版本號，Mac 版的 Release 附 DMG，Windows 版的 Release 附 ZIP。
+兩個版本都在 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases) 下載。兩個版本共用同一個版本號（目前是 v2.0.0），在同一個 Release 一起發佈：Mac 用 DMG，Windows 用 ZIP。
 
 ## 功能
 
@@ -35,6 +35,7 @@
 - 拖曳或輸入 X／Y 調整定位點，還有**定位點校正**：用你自己的游標點 5 個點點，自動修正定位點
 - 每個模式各自選擇**繪製風格**：高解析、像素感或鋸齒邊
 - 淺色與深色主題，以及布丁開場動畫
+- 設定視窗有四個分頁：設定、配色（App 圖示底色和強調色可以從布丁色系挑，也能自訂任何顏色）、關於，以及問題回報
 
 ## Repo 結構
 

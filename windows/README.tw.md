@@ -15,7 +15,7 @@
 
 ---
 
-CHA Cursor 是 AniOnMac 的 Windows 版。匯入 `.ani`、`.cur`、PNG、GIF 或整個圖片資料夾，一鍵去背、放好定位點，就能套用成 Windows 的滑鼠游標。不需要繪圖技巧，也不需要系統管理員權限。
+CHA Cursor 的 Windows 版，以 lx3211 的 [AniOnMac](https://github.com/lx3211/AniOnMac) 為基礎。匯入 `.ani`、`.cur`、PNG、GIF 或整個圖片資料夾，一鍵去背、放好定位點，就能套用成 Windows 的滑鼠游標。不需要繪圖技巧，也不需要系統管理員權限。
 
 ![CHA Cursor 主視窗](docs/images/tw/main.png)
 
@@ -32,6 +32,7 @@ CHA Cursor 是 AniOnMac 的 Windows 版。匯入 `.ani`、`.cur`、PNG、GIF 或
 - **指標大小**：與 Windows「設定」相同的全域大小（32–256 px），兩邊同步。
 - **隨時復原**：「復原上次變更」和「恢復 Windows 原生外觀」一鍵完成。
 - **淺色與深色**：布丁配色，支援繁體中文、简体中文、English、日本語、한국어。
+- **設定視窗有四個分頁**：設定、配色（App 圖示底色和強調色可以從布丁色系挑，也能自訂任何顏色）、關於，以及問題回報
 
 ## 下載
 
@@ -68,6 +69,7 @@ CHA Cursor 是 AniOnMac 的 Windows 版。匯入 `.ani`、`.cur`、PNG、GIF 或
 需要 [.NET 10 SDK](https://dotnet.microsoft.com/download)。
 
 ```powershell
+cd windows
 dotnet run --project src/ChaCursor
 ```
 

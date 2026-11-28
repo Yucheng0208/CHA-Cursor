@@ -21,10 +21,10 @@
 
 | 版本 | 下载 | 系统要求 | 说明 |
 | --- | --- | --- | --- |
-| macOS | `CHA-Cursor-macOS-universal.dmg` | macOS 14 及以上，Apple Silicon 或 Intel | [macOS 说明](macos/README.tw.md)（繁体中文） |
+| macOS | `CHA-Cursor-macOS-universal.dmg` | macOS 14 及以上，Apple Silicon 或 Intel | [macOS 说明](macos/README.zh-Hans.md) |
 | Windows | `CHA-Cursor-win-x64.zip`／`CHA-Cursor-win-arm64.zip` | Windows 10 或 11，x64 或 ARM | [Windows 说明](windows/README.zh-Hans.md) |
 
-两个版本都在 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases) 下载。两边各有自己的版本号，Mac 版的 Release 附 DMG，Windows 版的 Release 附 ZIP。
+两个版本都在 [Releases](https://github.com/Yucheng0208/CHA-Cursor/releases) 下载。两个版本共用同一个版本号（目前是 v2.0.0），在同一个 Release 一起发布：Mac 用 DMG，Windows 用 ZIP。
 
 ## 功能
 
@@ -35,6 +35,7 @@
 - 拖动或输入 X／Y 调整定位点，还有**定位点校准**：用你自己的指针点 5 个圆点，自动修正定位点
 - 每个模式分别选择**绘制风格**：高分辨率、像素感或锯齿边
 - 浅色与深色主题，以及布丁开场动画
+- 设置窗口有四个标签页：设置、配色（App 图标底色和强调色可以从布丁色系挑选，也能自定义任何颜色）、关于，以及问题反馈
 
 ## 仓库结构
 

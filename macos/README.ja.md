@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="AniOnMac アイコン">
+<img src="docs/images/icon.png" width="112" alt="CHA Cursor アイコン">
 
 # CHA Cursor
 
@@ -14,9 +14,9 @@ Chest Hair Apartment Cursor（[AniOnMac](https://github.com/lx3211/AniOnMac) が
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
 [![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
-[English](README.md) · [繁體中文（臺灣）](README.tw.md) · **日本語** · [한국어](README.ko.md)
+[English](README.md) · [繁體中文（臺灣）](README.tw.md) · [简体中文](README.zh-Hans.md) · **日本語** · [한국어](README.ko.md)
 
-<img src="docs/images/screenshot.jpg" width="880" alt="ダークモードの AniOnMac メイン画面">
+<img src="docs/images/screenshot.jpg" width="880" alt="ダークモードの CHA Cursor メイン画面">
 
 </div>
 
@@ -32,9 +32,10 @@ Chest Hair Apartment Cursor（[AniOnMac](https://github.com/lx3211/AniOnMac) が
 | **正確なホットスポット** | 1:1 プレビュー上でドラッグするか X／Y を入力。アニメーション・速度・ホットスポットは常に同期 |
 | **ホットスポットの補正** | 自分のカーソルで 5 つの点を順にクリックすると、先端のずれを測ってホットスポットを自動で補正 |
 | **描画スタイル** | モードごとに **高解像度**（なめらかな輪郭）、**ドット絵**（ドットが見える）、**ギザギザ**（昔のカーソルのような硬い輪郭）から選択 |
+| **カラー** | 設定ウインドウ（<kbd>⌘</kbd> <kbd>,</kbd>）で、アプリアイコンの色とアクセントカラーをプリンの色から選ぶか、好きな色を指定 |
 | **テーマ** | 番号付きのテーマを無制限に作成、使用中のテーマには「使用中」タグ、自動保存と取り消し |
 | **ライト／ダーク** | システムに合わせるか手動で選択。ダークはプリンをイメージしたキャラメルブラウンとカスタード |
-| **4 か国語** | 繁體中文（臺灣）・English・日本語・한국어。既定ではシステムに合わせ、メニューバーも切り替わります |
+| **5 か国語** | 繁體中文（臺灣）・简体中文・English・日本語・한국어。既定ではシステムに合わせ、メニューバーも切り替わります |
 | **アップデート確認** | GitHub の新しいリリースとプッシュを確認 |
 
 ## インストール
@@ -65,7 +66,7 @@ CHA Cursor は Apple の公証を受けていないため、初回は macOS に�
 
 1. 上部でモード（**通常の選択**・**リンクの選択**・**テキスト選択**・**待ち状態**）を選びます。
 2. `.ani`・PNG・GIF、または画像フォルダをドロップします。
-3. サイズ・描画スタイル・ホットスポット・背景を調整し、**テーマを適用**（<kbd>⌘</kbd> <kbd></kbd>）を押します。
+3. サイズ・描画スタイル・ホットスポット・背景を調整し、**テーマを適用**（<kbd>⌘</kbd> <kbd>↩</kbd>）を押します。
 
 ## カーソルを作る
 
@@ -160,8 +161,8 @@ sh development/package.sh       # リリース用 ZIP を作成
 ## プロジェクト構成
 
 ```text
-CHA-Cursor/
-├── README.md / README.tw.md / README.ja.md / README.ko.md
+macos/
+├── README.md / README.tw.md / README.zh-Hans.md / README.ja.md / README.ko.md
 ├── docs/images/               # README で使う画像
 └── development/
     ├── app/
@@ -172,7 +173,7 @@ CHA-Cursor/
     │   ├── cursorctl.m        # システムカーソルの登録・バックアップ・検証
     │   ├── native_defaults.h  # Apple 標準のカーソル画像を読み込み
     │   └── CursorRefresh.m    # ライブ更新とボタンのカーソル
-    ├── resources/             # en／zh-Hant／ja／ko の翻訳と App アイコン
+    ├── resources/             # en／zh-Hant／zh-Hans／ja／ko の翻訳と App アイコン
     ├── tests/                 # 変換・カーソル・App 状態のテスト
     ├── build.sh · test.sh · package.sh
     └── tools/                 # アイコン生成ツール

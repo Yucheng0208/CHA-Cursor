@@ -79,6 +79,7 @@ docs/                          This guide, the user guide, screenshots
 앱 실행:
 
 ```powershell
+cd windows
 dotnet run --project src/ChaCursor
 ```
 

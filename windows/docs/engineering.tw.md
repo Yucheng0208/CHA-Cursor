@@ -79,6 +79,7 @@ docs/                          本說明、操作手冊、截圖
 執行程式：
 
 ```powershell
+cd windows
 dotnet run --project src/ChaCursor
 ```
 

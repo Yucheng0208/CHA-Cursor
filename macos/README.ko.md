@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/images/icon.png" width="112" alt="AniOnMac 아이콘">
+<img src="docs/images/icon.png" width="112" alt="CHA Cursor 아이콘">
 
 # CHA Cursor
 
@@ -14,9 +14,9 @@ Chest Hair Apartment Cursor ([AniOnMac](https://github.com/lx3211/AniOnMac) 기�
 [![Universal](https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-Universal-F2A33A)](#compatibility)
 [![Release](https://img.shields.io/github/v/release/Yucheng0208/CHA-Cursor?color=8B5A2B)](https://github.com/Yucheng0208/CHA-Cursor/releases/latest)
 
-[English](README.md) · [繁體中文（臺灣）](README.tw.md) · [日本語](README.ja.md) · **한국어**
+[English](README.md) · [繁體中文（臺灣）](README.tw.md) · [简体中文](README.zh-Hans.md) · [日本語](README.ja.md) · **한국어**
 
-<img src="docs/images/screenshot.jpg" width="880" alt="다크 모드의 AniOnMac 메인 화면">
+<img src="docs/images/screenshot.jpg" width="880" alt="다크 모드의 CHA Cursor 메인 화면">
 
 </div>
 
@@ -32,9 +32,10 @@ Chest Hair Apartment Cursor ([AniOnMac](https://github.com/lx3211/AniOnMac) 기�
 | **정확한 핫스팟** | 1:1 미리보기에서 드래그하거나 X／Y를 입력. 애니메이션, 속도, 핫스팟이 항상 함께 유지됩니다 |
 | **핫스팟 보정** | 내 커서로 점 5개를 차례로 클릭하면 끝부분이 얼마나 어긋났는지 측정해 핫스팟을 자동으로 보정 |
 | **그리기 스타일** | 모드마다 **고해상도**(부드러운 테두리), **픽셀**(픽셀이 보이는 스타일), **계단 테두리**(옛날 커서 같은 딱딱한 테두리) 중에서 선택 |
+| **색상** | 설정 창(<kbd>⌘</kbd> <kbd>,</kbd>)에서 앱 아이콘 색과 강조 색을 푸딩 색상에서 고르거나 원하는 색으로 지정 |
 | **테마** | 번호가 붙은 테마를 무제한으로, 적용 중인 테마에는 「사용 중」 태그, 자동 저장과 실행 취소 |
 | **라이트 & 다크** | 시스템 설정을 따르거나 직접 선택. 다크 모드는 푸딩을 떠올리게 하는 캐러멜 브라운과 커스터드 색상 |
-| **4개 언어** | 繁體中文（臺灣）, English, 日本語, 한국어. 기본적으로 시스템 언어를 따르며 메뉴 막대도 함께 바뀝니다 |
+| **5개 언어** | 繁體中文（臺灣）, 简体中文, English, 日本語, 한국어. 기본적으로 시스템 언어를 따르며 메뉴 막대도 함께 바뀝니다 |
 | **업데이트 확인** | GitHub의 새 릴리스와 새 푸시를 확인 |
 
 ## 설치
@@ -65,7 +66,7 @@ CHA Cursor은 Apple의 공증을 받지 않았기 때문에 처음 열 때 macOS
 
 1. 위쪽에서 모드를 고릅니다: **기본 포인터**, **링크 선택**, **텍스트 선택**, **대기 상태**.
 2. `.ani`, PNG, GIF 또는 이미지 폴더를 끌어 놓습니다.
-3. 크기, 그리기 스타일, 핫스팟, 배경을 조정하고 **테마 적용**(<kbd>⌘</kbd> <kbd></kbd>)을 누릅니다.
+3. 크기, 그리기 스타일, 핫스팟, 배경을 조정하고 **테마 적용**(<kbd>⌘</kbd> <kbd>↩</kbd>)을 누릅니다.
 
 ## 커서 만들기
 
@@ -160,8 +161,8 @@ sh development/package.sh       # 릴리스용 ZIP 만들기
 ## 프로젝트 구조
 
 ```text
-CHA-Cursor/
-├── README.md / README.tw.md / README.ja.md / README.ko.md
+macos/
+├── README.md / README.tw.md / README.zh-Hans.md / README.ja.md / README.ko.md
 ├── docs/images/               # README에서 쓰는 이미지
 └── development/
     ├── app/
@@ -172,7 +173,7 @@ CHA-Cursor/
     │   ├── cursorctl.m        # 시스템 커서 등록, 백업, 검증
     │   ├── native_defaults.h  # Apple 기본 커서 이미지 읽기
     │   └── CursorRefresh.m    # 실시간 갱신과 버튼 커서
-    ├── resources/             # en／zh-Hant／ja／ko 번역과 앱 아이콘
+    ├── resources/             # en／zh-Hant／zh-Hans／ja／ko 번역과 앱 아이콘
     ├── tests/                 # 변환, 커서, 앱 상태 테스트
     ├── build.sh · test.sh · package.sh
     └── tools/                 # 아이콘 생성 도구
